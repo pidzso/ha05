@@ -1,0 +1,729 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+
+\newcommand{\tzero}{1.034103}
+\newcommand{\nzero}{37}
+
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\inc}{\parallel}
+\newcommand{\Dn}{\operatorname{Dn}}
+\newcommand{\Up}{\operatorname{Up}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\height}{height}
+\newcommand{\pp}[1]{\mathbf{#1}}
+
+\title{Interval orders with interval lengths between 1 and $t$: four-dimensional examples and dimension bounds}
+\author{Bal\'azs Pej\'o\\[2pt] {\small CrySyS Lab, Budapest University of Technology and Economics, Budapest, Hungary}\\ {\small\texttt{pejo@crysys.hu}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An interval order is a partial order whose elements can be represented by closed real intervals, one element lying below another exactly when its interval lies entirely to the left. Let $\cC(t)$ be the class of interval orders with such a representation by intervals of lengths between $1$ and $t$. Bir\'o and Wan proved that orders in $\cC(2)$ have dimension at most $4$ and asked whether dimension $4$ occurs. We give a $4$-dimensional interval order on $37$ elements, represented by intervals of lengths $1$ and $2$, whose one-point deletions all have dimension $3$. Grids of integer intervals of two lengths show that $\cC(t)$ contains a $4$-dimensional order for every $t\ge \tzero$, and the interval orders that lie in $\cC(t)$ for every $t>1$ are the induced subposets of explicit two-scale grids. Every interval order on at most $12$ elements has dimension at most $3$, so the least number of elements of a $4$-dimensional interval order lies between $13$ and $\nzero$. These lower bounds and the census are computer-assisted. We also prove that an interval order with no induced $(\pp{s}+\pp{2})+\pp{1}$ has dimension at most $m+1$ when there are subsets $S_1,\dots,S_h$ of $\{1,\dots,m\}$, $h$ the height, with no $S_i$ contained in any of $S_{i+1},\dots,S_{i+s}$; consequently orders in $\cC(5)$, $\cC(10)$ and $\cC(19)$ have dimension at most $5$, $6$ and $7$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} interval order, order dimension, interval lengths, semiorder, critical pair, alternating cycle, computer-assisted proof.
+
+\noindent\textbf{MSC 2020:} 06A07 (primary); 05C15, 05-08 (secondary).
+
+\section{Introduction}
+
+A finite partially ordered set $P$ is an \emph{interval order} if each element $x$ can be assigned a closed real interval $I(x)=[l_x,r_x]$ so that $x<y$ in $P$ exactly when $r_x<l_y$, that is, when the interval of $x$ lies entirely to the left of the interval of $y$. Overlapping or touching intervals give incomparable elements. Interval orders model tasks in time: one task precedes another when it ends before the other begins. The \emph{dimension} of a partial order is the least number of linear orders whose intersection is the order. Interval orders can have arbitrarily large dimension \cite{BRT76}, but the dimension grows very slowly with the size: the largest dimension of an interval order of height at most $n$ is $\lg\lg n+(\tfrac12+o(1))\lg\lg\lg n$ \cite{FHRT91}, where $\lg$ is the logarithm to base $2$.
+
+Restricting the lengths of the intervals keeps the dimension small. When all intervals have the same length the order is a \emph{semiorder} (a unit interval order), and Rabinovitch proved that semiorders have dimension at most $3$ (\cite{Rab78a}, as quoted in \cite[Theorem~7.6]{Tro97} and \cite[Section~1.2]{BW24}). Bir\'o and Wan \cite{BW24} study the classes between these extremes. For a real number $t\ge1$ let $\cC(t)$ be the class of interval orders that have a representation by closed intervals whose lengths all lie in $[1,t]$ \cite[Section~1.1]{BW24}, and let
+\[
+D(t)=\max\{\dim P : P\in\cC(t)\}.
+\]
+They prove $D(2)\le4$ \cite[Theorem~6.1]{BW24} and $D(t)\le 2\lceil\lg\lg t\rceil+4$ for $t\ge2$ \cite[Theorem~6.3]{BW24}, remark that ``a simple generalization'' of the proof of the first bound would give $\lceil t\rceil+2$, and write that the existence of a $4$-dimensional poset in $\cC(2)$ ``seems likely, but we have not succeeded in finding one'' \cite[Section~6]{BW24}. The only $4$-dimensional example they describe is K\'ezdy's order of $51$ intervals of lengths $1$ and $8$, with a $4$-dimensional subposet of $45$ elements that is \emph{irreducible}, that is, every one-point deletion of it has smaller dimension \cite[Section~5]{BW24}. Keller, Trenk and Young ask for the smallest $n$ such that some interval order on $n$ points has dimension $4$, and note that all known arguments for the existence of a $4$-dimensional interval order use a large poset with many interval lengths \cite[Section~3]{KTY22}.
+
+\subsection*{Results}
+
+\begin{mainthm}\label{thm:A}
+The interval order $P_{37}$ of the $37$ closed intervals listed in Table~\ref{tab:S37} lies in $\cC(2)$ and has dimension $4$, and $P_{37}-x$ has dimension $3$ for every element $x$. In particular $D(2)=4$.
+\end{mainthm}
+
+The intervals of $P_{37}$ have lengths $1$ and $2$ (Figure~\ref{fig:S37}). Table~\ref{tab:realizer} gives four linear extensions whose intersection is $P_{37}$; the upper bound $\dim P_{37}\le4$ can thus be checked by hand. The lower bound is computed, and an unsatisfiability proof for it was checked by independent proof checkers and in the kernel of the Lean proof assistant (Section~\ref{sec:comp}).
+
+For a finite set $\Lambda$ of nonnegative integers and $N\ge1$, let $G(N,\Lambda)$ be the interval order of all closed intervals $[\xi,\xi+\lambda]$ with $\xi$ an integer, $\lambda\in\Lambda$ and $0\le \xi$, $\xi+\lambda\le N$; we call $[0,N]$ its \emph{window}. Dividing all endpoints of $G(N,\{p,p+2\})$ by $p$ gives lengths $1$ and $1+2/p$, so $G(N,\{p,p+2\})\in\cC(1+2/p)$. Other representations of the same order can have a smaller ratio of lengths (Lemma~\ref{lem:slot}).
+
+\begin{mainthm}\label{thm:B}
+The grids $G(91,\{8,10\})$, $G(120,\{10,12\})$, $G(144,\{12,14\})$, $G(168,\{14,16\})$ and $G(249,\{24,26\})$ have dimension $4$, and $G(249,\{24,26\})$ has a representation by closed intervals with rational endpoints whose lengths lie in $[1,\tzero]$. Consequently $\cC(t)$ contains an interval order of dimension $4$ for every $t\ge\tzero$, and $D(t)=4$ for $\tzero\le t\le 2$.
+\end{mainthm}
+
+Let $t^*=\inf\{t\ge1: D(t)\ge4\}$. Since semiorders have dimension at most $3$, Theorem~\ref{thm:B} gives $1\le t^*\le\tzero$. Whether $t^*=1$ is open (Section~\ref{sec:open}).
+
+Section~\ref{sec:ratio} contains two further results on small ratios, both proved by hand. First, $G(N,\{p,q\})$ lies in $\cC(t)$ for every $t>q/(p+1)$ (Lemma~\ref{lem:slot}), so $t^*=1$ would follow if infinitely many of the grids $G(N,\{p,p+2\})$, with different $p$, had dimension $4$; for $3\le p\le14$ the dimension is $4$ exactly when $N\ge10p+9$ (Proposition~\ref{prop:windows}, computed). Secondly, the interval orders that lie in $\cC(t)$ for every $t>1$ are, up to isomorphism, the induced subposets of the two-scale grids $Q(W,M,J)$ of Section~\ref{sec:ratio} (Proposition~\ref{prop:Q}).
+
+\begin{mainthm}\label{thm:C}
+Every interval order on at most $12$ elements has dimension at most $3$. Hence the least number of elements of a $4$-dimensional interval order lies between $13$ and $\nzero$.
+\end{mainthm}
+
+Our second line of results concerns upper bounds. A \emph{$\pp{k}+\pp{1}$} is the disjoint union of a $k$-element chain and one further element. Elements of $\cC(t)$ contain no induced $(\pp{\lceil t\rceil}+\pp{2})+\pp{1}$ (Lemma~\ref{lem:noplus}). The \emph{ranks} of an interval order are the antichains $A_1,A_2,\dots,A_h$ obtained by repeatedly removing the minimal elements, $h$ being the height (Section~\ref{sec:prelim}).
+
+\begin{mainthm}\label{thm:D}
+Let $s,m\ge1$ and let $P$ be an interval order of height $h$ with no induced $(\pp{s}+\pp{2})+\pp{1}$. If there are subsets $S_1,\dots,S_h$ of $\{1,\dots,m\}$ such that $S_i\not\subseteq S_j$ whenever $0<j-i\le s$, then $\dim P\le m+1$.
+\end{mainthm}
+
+With sequences of sets found by hand or by a short search (Section~\ref{sec:upper}), Theorem~\ref{thm:D} gives $D(t)\le5$ for $t\le5$, $D(t)\le6$ for $t\le10$ and $D(t)\le7$ for $t\le19$, and with a decomposition theorem of Bir\'o and Wan, $D(t)\le8$ for $t\le100$ (Corollaries~\ref{cor:B} and~\ref{cor:C}). Table~\ref{tab:D} collects what is known about $D(t)$ for $t\le100$.
+
+\subsection*{Relation to earlier work}
+
+To our knowledge no $4$-dimensional order in $\cC(2)$ has been described before; Bir\'o and Wan left its existence open \cite[Section~6]{BW24}, and Theorem~\ref{thm:A} shows that their bound $D(2)\le4$ is attained. The order $P_{37}$ has fewer elements than K\'ezdy's irreducible example on $45$ elements \cite[Section~5]{BW24}. Bogart, Rabinovitch and Trotter showed that the order $\mathcal{I}(0,n)$ of all closed intervals with integer endpoints in $[0,n]$, degenerate intervals included, has dimension $3$ for $n=10$ and dimension $4$ for $n=11$ \cite[Abstract]{BRT76}; $\mathcal{I}(0,10)$ and $\mathcal{I}(0,11)=G(11,\{0,1,\dots,11\})$ have $66$ and $78$ elements, and our computation of both dimensions agrees. We do not know whether a $4$-dimensional interval order with fewer than $37$ elements has been described.
+
+For which $t$ a given interval order lies in $\cC(t)$ is a question about the lengths in its representations, and these have been studied through weighted digraphs and polyhedra. Isaak shows that an interval order has a representation by closed intervals with integer endpoints and prescribed integer lower and upper bounds on each length if and only if a weighted digraph on the endpoints has no negative cycle \cite[Theorem~3.2]{Isa93}; Boyadzhiyska, Isaak and Trenk use such a digraph for lengths in $[1,k]$ \cite[Theorem~2]{BIT18}; and Bir\'o, K\'ezdy and Lehel describe the polyhedron of the length vectors of all representations of an interval order \cite{BKL24}. The linear programs of Section~\ref{sec:ratio} are of this kind. For interval graphs, Fishburn and Graham study the classes $C(\alpha)$ of graphs representable by closed intervals of lengths in $[1,\alpha]$ as $\alpha$ grows \cite{FG85}. They show that the infimum of the largest length, over the representations with smallest length $1$, is rational, by the passage from strict to weak inequalities that we use in the proofs of Propositions~\ref{prop:universal} and~\ref{prop:Q} \cite[Lemma~2]{FG85}, and that for each rational $\alpha\ge1$ the graphs that lie in $C(\beta)$ for every $\beta>\alpha$ but not in $C(\alpha)$ are those that have an induced subgraph in a finite set $E(\alpha)$ of irreducible graphs and none in $E(\beta)$ for any rational $\beta>\alpha$ \cite[Theorem~2]{FG85}; for an integer $n$ the only member of $E(n)$ is the star $K_{1,n+2}$ \cite[Section~1]{FG85}. A graph lies in $C(\alpha)$ if and only if every interval order that agrees with it has a representation by lengths in $[1,\alpha]$ (\cite[Lemma~3]{FG85}, where this is taken from \cite{Fis85}; we know \cite{Fis85} only through this quotation and its review Zbl~0568.05047). So the results of \cite{FG85} describe the interval graphs of the orders that lie in $\cC(t)$ for every $t>1$, the class of Proposition~\ref{prop:Q}, by forbidden induced subgraphs, the members of the sets $E(\beta)$ with rational $\beta>1$. Proposition~\ref{prop:Q} describes the class in another way, by a family of orders that contains all its members as induced subposets. We have not found this description, or Lemma~\ref{lem:slot}, in \cite{FG85}, \cite{BIT18} or \cite{BKL24}, or in the parts of \cite{Isa93} that we read; the rescaling in the proof of \cite[Lemma~1]{FG85} gives $G(N,\{p,q\})\in\cC(t)$ only for $t>(q+1)/(p+1)$.
+
+Theorem~\ref{thm:D} is an instance of the choice-function method of Rabinovitch's proof for semiorders \cite[Theorem~7.6]{Tro97}: a linear extension is obtained by ordering the elements by one endpoint of their intervals, the left or the right one according to the rank. Bir\'o and Wan's proof of $D(2)\le4$ is the case $s=2$ with the singletons $S_i=\{i\bmod 3\}$, and their remark that $\lceil t\rceil+2$ bounds the dimension on $\cC(t)$ is the case $S_i=\{i\bmod(s+1)\}$ with $s=\lceil t\rceil$ and $m=s+1$ (Remark~\ref{rem:special}). Trotter observed that the dimension of an interval order is bounded by a function of the largest $k$ for which it contains an induced $\pp{k}+\pp{1}$, and left the proof as an exercise \cite[Lemma~7.7]{Tro97}; Ok states, in an unrefereed preprint and without proof, that a modification of Rabinovitch's argument bounds the dimension by $1$ plus this $k$ \cite[Section~3.6.1, footnote~5]{Ok26}. Theorem~\ref{thm:D} gives a quantitative form that uses sets rather than single choices on each rank. A short argument through blocks of consecutive ranks gives $D(t)\le 2+f(\lceil t\rceil)\le 3+\lceil\lg\lceil t\rceil\rceil$, where $f(n)$ is the largest dimension of an interval order of height at most $n$ (Proposition~\ref{prop:blocks}). For $t\le100$, Theorem~\ref{thm:D} and its combination with \cite[Theorem~3.3]{BW24} improve on the bound $3+\lceil\lg\lceil t\rceil\rceil$ by one or two on part of the range and equal it on the rest (Table~\ref{tab:D}); for large $t$ the bound $2+f(\lceil t\rceil)$ with the asymptotics of $f$ \cite{FHRT91} is better. The sequences of Theorem~\ref{thm:D} are proper colourings of the arc graph of a power of a directed path (Remark~\ref{rem:arc}), so the classical bound of Harner and Entringer gives sequences of the needed kind for every $m$.
+
+\subsection*{Methods}
+
+A family of linear extensions realizes an order when every incomparable pair appears in both orders among its members. It suffices to check this for the ``critical'' pairs, and a set of critical pairs can be reversed by one linear extension exactly when it contains no alternating cycle (Section~\ref{sec:prelim}). So $\dim P\le 3$ is equivalent to a $3$-colouring of the critical pairs of $P$ with no monochromatic alternating cycle. The lower bounds in Theorems~\ref{thm:A} and~\ref{thm:B} state that no such colouring exists; we decide this with a satisfiability solver, adding alternating cycles to the formula as they appear. Theorem~\ref{thm:C} rests on two enumerations of all interval orders without twins (elements with the same up-set and down-set) on at most $12$ elements, by different routes. Section~\ref{sec:comp} describes the computations, what makes them complete, and which implementations agree on each result. Upper bounds on dimension computed by the programs are certified by realizers that the programs construct and check; the realizer of $P_{37}$ is printed. Theorem~\ref{thm:D} with its corollaries and the remaining lemmas and propositions, except Propositions~\ref{prop:windows} and~\ref{prop:g}(b), are proved by hand.
+
+The paper is organised as follows. Section~\ref{sec:prelim} collects definitions and standard lemmas. Section~\ref{sec:C2} gives the example in $\cC(2)$, Section~\ref{sec:ratio} the grids with smaller length ratio and the universality of grids, Section~\ref{sec:census} the census of small interval orders, Section~\ref{sec:upper} the upper bounds, Section~\ref{sec:comp} the computations and Section~\ref{sec:open} open questions.
+
+\section{Preliminaries}\label{sec:prelim}
+
+All posets are finite. For an element $x$ of a poset $P$ we write $\Dn(x)=\{z:z<x\}$ and $\Up(x)=\{z:z>x\}$, and $x\inc y$ when $x$ and $y$ are distinct and incomparable. A \emph{representation} of an interval order $P$ is a map $x\mapsto I(x)=[l_x,r_x]$ to closed intervals with $l_x\le r_x$ and $x<y\iff r_x<l_y$; it is \emph{distinguishing} if no real number is an endpoint of two different intervals \cite[Section~2]{BW24}. Scaling all endpoints by a positive factor and translating them do not change the order. Hence $G(N,\{p,q\})$ with $0<p<q$ lies in $\cC(q/p)$, and $\cC(t)\subseteq\cC(t')$ for $t\le t'$.
+
+\begin{lemma}\label{lem:dist}
+Every interval order has a distinguishing representation.
+\end{lemma}
+
+\begin{proof}
+Let $I(x)=[l_x,r_x]$ be a representation and let $\kappa>0$ be smaller than $l_y-r_x$ for every pair $x<y$. Choose numbers $\varepsilon_x,\eta_x\in(0,\kappa/3)$ such that the $2|P|$ numbers $l_x-\varepsilon_x$ and $r_x+\eta_x$ are distinct, and put $I'(x)=[l_x-\varepsilon_x,r_x+\eta_x]$. If $x<y$ then $r_x+\eta_x<r_x+\kappa/3<l_y-\kappa/3<l_y-\varepsilon_y$. If $x\inc y$ then $r_x\ge l_y$, so $r_x+\eta_x>l_y-\varepsilon_y$, and symmetrically. So $I'$ represents $P$.
+\end{proof}
+
+\paragraph{Ranks.} Let $A_1$ be the set of minimal elements of $P$ and, for $i\ge2$, $A_i$ the set of minimal elements of $P-(A_1\cup\dots\cup A_{i-1})$. The nonempty sets $A_1,\dots,A_h$ are antichains that partition $P$, the \emph{ranking partition} of \cite[Section~4]{BW24}, and $h$ is the height of $P$. Write $\rank(x)=i$ for $x\in A_i$. If $x<y$ then $\rank(x)<\rank(y)$, since otherwise $y$ would not be minimal in $P-(A_1\cup\dots\cup A_{\rank(y)-1})$. Every element of $A_{i+1}$ lies above some element of $A_i$: an element $z\in A_{i+1}$ is not minimal in $P-(A_1\cup\dots\cup A_{i-1})$, so some element of this set lies below $z$, and then so does one of its minimal elements. It follows that $\rank(x)=1+\max\{\rank(z):z\in \Dn(x)\}$, with the maximum of the empty set taken as $0$.
+
+\paragraph{Dimension and critical pairs.} A \emph{realizer} of $P$ is a family of linear extensions of $P$ whose intersection is $P$; $\dim P$ is the least size of a realizer. A linear extension $L$ \emph{reverses} an incomparable pair $(a,b)$ if $b<_L a$. A family of linear extensions is a realizer if and only if every incomparable pair is reversed by one of its members. An incomparable pair $(a,b)$ is \emph{critical} if $\Dn(a)\subseteq \Dn(b)$ and $\Up(b)\subseteq \Up(a)$ \cite[Section~8]{Tro97}.
+
+\begin{lemma}\label{lem:critical}
+A family of linear extensions of $P$ is a realizer of $P$ if and only if it reverses every critical pair.
+\end{lemma}
+
+\begin{proof}
+Necessity is clear. For sufficiency let $x\inc y$. Choose $a\le x$ minimal with $a\inc y$; this is possible because $x\inc y$. If $z<a$, then $z$ is comparable to $y$ by the choice of $a$, and $y\le z$ would give $y<a$; so $z<y$, and $\Dn(a)\subseteq \Dn(y)$. Next choose $b\ge y$ maximal with $b\inc a$. If $z>b$, then $z$ is comparable to $a$, and $z\le a$ would give $b<a$; so $z>a$, and $\Up(b)\subseteq \Up(a)$. Since $\Dn(a)\subseteq \Dn(y)\subseteq \Dn(b)$, the pair $(a,b)$ is critical. If $L$ reverses it, then $y\le_L b<_L a\le_L x$, so $L$ reverses $(x,y)$.
+\end{proof}
+
+A sequence of incomparable pairs $(a_1,b_1),\dots,(a_k,b_k)$, $k\ge2$, is an \emph{alternating cycle} if $a_i\le b_{i+1}$ for $i=1,\dots,k$, with $b_{k+1}=b_1$ \cite[Section~8]{Tro97}.
+
+\begin{theorem}[Trotter and Moore {\cite{TM77}}, as quoted in {\cite[Theorem~8.1]{Tro97}} and {\cite[Section~1]{KTY22}}]\label{thm:TM}
+A set $\mathcal{F}$ of incomparable pairs of $P$ is reversed by a single linear extension of $P$ if and only if $\mathcal{F}$ contains no alternating cycle.
+\end{theorem}
+
+We use the direction that a reversible set contains no alternating cycle for all lower bounds, so we record its proof. If $L$ reverses $(a_1,b_1),\dots,(a_k,b_k)$ and $a_i\le b_{i+1}$ for all $i$, then $a_1\le_L b_2<_L a_2\le_L b_3<_L\dots<_L a_k\le_L b_1<_L a_1$, a contradiction.
+
+\begin{corollary}\label{cor:colouring}
+$\dim P\le d$ if and only if the critical pairs of $P$ can be coloured with $d$ colours so that no alternating cycle is monochromatic. Moreover, if $L_1,\dots,L_d$ is a realizer and each critical pair receives the least $i$ such that $L_i$ reverses it, then no alternating cycle is monochromatic.
+\end{corollary}
+
+\begin{proof}
+The second statement is the proof above, applied to $L_i$ and the pairs of colour $i$; it gives the direction ``only if''. Conversely, by Theorem~\ref{thm:TM} each colour class is reversed by a linear extension, and these form a realizer by Lemma~\ref{lem:critical}.
+\end{proof}
+
+For $n\ge2$ the \emph{standard example} $E_n$ is the poset on $x_1,\dots,x_n,y_1,\dots,y_n$ with $x_i<y_j$ exactly when $i\neq j$ and no other comparabilities; it has dimension $n$ \cite[Section~1]{BPSTT19}. Deleting one element lowers the dimension by at most one:
+
+\begin{theorem}[Hiraguchi {\cite{Hir55}}, as quoted in {\cite[Theorem~3.1]{BPSTT19}}]\label{thm:hiraguchi}
+If $P$ has at least two elements and $x\in P$, then $\dim P\le1+\dim(P-x)$.
+\end{theorem}
+
+\paragraph{Twins.} Two distinct elements $x,x'$ are \emph{twins} if $\Dn(x)=\Dn(x')$ and $\Up(x)=\Up(x')$. Twins are incomparable, since $x<x'$ would give $x\in \Dn(x')=\Dn(x)$.
+
+\begin{lemma}\label{lem:twin}
+If $x,x'$ are twins in $P$, then $\dim(P-x')\le\dim P\le\max\{2,\dim(P-x')\}$. In particular a $4$-dimensional interval order contains a $4$-dimensional interval order without twins and with no more elements.
+\end{lemma}
+
+\begin{proof}
+The first inequality holds because the restrictions of a realizer to a subposet form a realizer of the subposet. Let $L_1,\dots,L_d$ be a realizer of $P-x'$ with $d\ge2$ (repeat a member if necessary). Insert $x'$ directly after $x$ in $L_1$ and in $L_i$ for $i\ge3$, and directly before $x$ in $L_2$. Because $x'$ has the same strict down-set and up-set as $x$ and is adjacent to $x$, each new order is a linear extension of $P$, and $x'$ stands in the same relative position as $x$ to every other element. So every incomparable pair containing $x'$ but not $x$ is reversed because the corresponding pair with $x$ is, and the pair $\{x,x'\}$ is reversed in both directions by $L_1$ and $L_2$. Removing twins one at a time gives the second statement, as induced subposets of interval orders are interval orders.
+\end{proof}
+
+\paragraph{Forbidden subposets.} A poset \emph{contains an induced} $\pp{k}+\pp{1}$ if it has a chain $w_1<\dots<w_k$ and an element $z$ incomparable to every $w_i$. Fishburn proved that for every positive integer $k$, an interval order has a representation in which all lengths lie in $[1,k]$ if and only if it contains no induced $(\pp{k}+\pp{2})+\pp{1}$ (\cite{Fis83}, as quoted in \cite[Abstract and Theorem~2]{BIT18}). We need only the easy direction, for every real $t$.
+
+\begin{lemma}\label{lem:noplus}
+If $P\in\cC(t)$, then $P$ contains no induced $(\pp{\lceil t\rceil}+\pp{2})+\pp{1}$.
+\end{lemma}
+
+\begin{proof}
+Fix a representation with lengths in $[1,t]$. Let $w_1<\dots<w_k$ be a chain and $z$ an element incomparable to every $w_i$, with $k\ge3$. Each $I(w_i)$ meets $I(z)$, so $r_{w_1}\ge l_z$ and $l_{w_k}\le r_z$. For $2\le i\le k-1$ we have $l_{w_i}>r_{w_1}\ge l_z$ and $r_{w_i}<l_{w_k}\le r_z$. Hence $I(w_2),\dots,I(w_{k-1})$ are pairwise disjoint intervals of length at least $1$ contained in $[l_{w_2},r_z)$, and $l_{w_2}>l_z$. So $k-2\le r_z-l_{w_2}<r_z-l_z\le t$, that is, $k\le\lceil t\rceil+1$.
+\end{proof}
+
+\section{A four-dimensional order in \texorpdfstring{$\cC(2)$}{C(2)}}\label{sec:C2}
+
+Let $P_{37}$ be the interval order represented by the $37$ intervals $[\alpha_i/3,\beta_i/3]$, $i=1,\dots,37$, of Table~\ref{tab:S37}. Twenty-three of them have length $1$ and fourteen have length $2$, and all endpoints lie in $[0,10]$. Equivalently, $P_{37}$ is the induced subposet of the grid $G(30,\{3,6\})$ on the intervals $[\alpha_i,\beta_i]$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rc@{\qquad}rc@{\qquad}rc@{\qquad}rc}
+$i$ & $[\alpha_i,\beta_i]$ & $i$ & $[\alpha_i,\beta_i]$ & $i$ & $[\alpha_i,\beta_i]$ & $i$ & $[\alpha_i,\beta_i]$\\\hline
+1 & $[0,3]$ & 11 & $[8,14]$ & 21 & $[14,20]$ & 31 & $[20,23]$\\
+2 & $[0,6]$ & 12 & $[9,12]$ & 22 & $[15,18]$ & 32 & $[20,26]$\\
+3 & $[1,4]$ & 13 & $[10,13]$ & 23 & $[16,19]$ & 33 & $[21,24]$\\
+4 & $[4,7]$ & 14 & $[11,14]$ & 24 & $[16,22]$ & 34 & $[23,26]$\\
+5 & $[5,11]$ & 15 & $[11,17]$ & 25 & $[17,20]$ & 35 & $[24,27]$\\
+6 & $[6,9]$ & 16 & $[12,15]$ & 26 & $[17,23]$ & 36 & $[26,29]$\\
+7 & $[6,12]$ & 17 & $[12,18]$ & 27 & $[18,21]$ & 37 & $[27,30]$\\
+8 & $[7,10]$ & 18 & $[13,16]$ & 28 & $[18,24]$ & &\\
+9 & $[7,13]$ & 19 & $[13,19]$ & 29 & $[19,22]$ & &\\
+10 & $[8,11]$ & 20 & $[14,17]$ & 30 & $[19,25]$ & &\\
+\end{tabular}
+\caption{The intervals of $P_{37}$, before division by $3$. Element $i$ is represented by $[\alpha_i/3,\beta_i/3]$, and $i<j$ in $P_{37}$ if and only if $\beta_i<\alpha_j$.}\label{tab:S37}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\draw[thick] (0.0000,4.28) -- (1.3000,4.28); \node[font=\tiny,above] at (0.6500,4.20) {1};
+\fill (0.0000,4.28) circle (0.9pt); \fill (1.3000,4.28) circle (0.9pt);
+\draw[thick] (0.0000,3.86) -- (2.6000,3.86); \node[font=\tiny,above] at (1.3000,3.78) {2};
+\fill (0.0000,3.86) circle (0.9pt); \fill (2.6000,3.86) circle (0.9pt);
+\draw[thick] (0.4333,3.44) -- (1.7333,3.44); \node[font=\tiny,above] at (1.0833,3.36) {3};
+\fill (0.4333,3.44) circle (0.9pt); \fill (1.7333,3.44) circle (0.9pt);
+\draw[thick] (1.7333,4.28) -- (3.0333,4.28); \node[font=\tiny,above] at (2.3833,4.20) {4};
+\fill (1.7333,4.28) circle (0.9pt); \fill (3.0333,4.28) circle (0.9pt);
+\draw[thick] (2.1667,3.44) -- (4.7667,3.44); \node[font=\tiny,above] at (3.4667,3.36) {5};
+\fill (2.1667,3.44) circle (0.9pt); \fill (4.7667,3.44) circle (0.9pt);
+\draw[thick] (2.6000,3.02) -- (3.9000,3.02); \node[font=\tiny,above] at (3.2500,2.94) {6};
+\fill (2.6000,3.02) circle (0.9pt); \fill (3.9000,3.02) circle (0.9pt);
+\draw[thick] (2.6000,2.60) -- (5.2000,2.60); \node[font=\tiny,above] at (3.9000,2.52) {7};
+\fill (2.6000,2.60) circle (0.9pt); \fill (5.2000,2.60) circle (0.9pt);
+\draw[thick] (3.0333,3.86) -- (4.3333,3.86); \node[font=\tiny,above] at (3.6833,3.78) {8};
+\fill (3.0333,3.86) circle (0.9pt); \fill (4.3333,3.86) circle (0.9pt);
+\draw[thick] (3.0333,2.18) -- (5.6333,2.18); \node[font=\tiny,above] at (4.3333,2.10) {9};
+\fill (3.0333,2.18) circle (0.9pt); \fill (5.6333,2.18) circle (0.9pt);
+\draw[thick] (3.4667,4.28) -- (4.7667,4.28); \node[font=\tiny,above] at (4.1167,4.20) {10};
+\fill (3.4667,4.28) circle (0.9pt); \fill (4.7667,4.28) circle (0.9pt);
+\draw[thick] (3.4667,1.76) -- (6.0667,1.76); \node[font=\tiny,above] at (4.7667,1.68) {11};
+\fill (3.4667,1.76) circle (0.9pt); \fill (6.0667,1.76) circle (0.9pt);
+\draw[thick] (3.9000,1.34) -- (5.2000,1.34); \node[font=\tiny,above] at (4.5500,1.26) {12};
+\fill (3.9000,1.34) circle (0.9pt); \fill (5.2000,1.34) circle (0.9pt);
+\draw[thick] (4.3333,3.02) -- (5.6333,3.02); \node[font=\tiny,above] at (4.9833,2.94) {13};
+\fill (4.3333,3.02) circle (0.9pt); \fill (5.6333,3.02) circle (0.9pt);
+\draw[thick] (4.7667,3.86) -- (6.0667,3.86); \node[font=\tiny,above] at (5.4167,3.78) {14};
+\fill (4.7667,3.86) circle (0.9pt); \fill (6.0667,3.86) circle (0.9pt);
+\draw[thick] (4.7667,0.92) -- (7.3667,0.92); \node[font=\tiny,above] at (6.0667,0.84) {15};
+\fill (4.7667,0.92) circle (0.9pt); \fill (7.3667,0.92) circle (0.9pt);
+\draw[thick] (5.2000,4.28) -- (6.5000,4.28); \node[font=\tiny,above] at (5.8500,4.20) {16};
+\fill (5.2000,4.28) circle (0.9pt); \fill (6.5000,4.28) circle (0.9pt);
+\draw[thick] (5.2000,3.44) -- (7.8000,3.44); \node[font=\tiny,above] at (6.5000,3.36) {17};
+\fill (5.2000,3.44) circle (0.9pt); \fill (7.8000,3.44) circle (0.9pt);
+\draw[thick] (5.6333,2.60) -- (6.9333,2.60); \node[font=\tiny,above] at (6.2833,2.52) {18};
+\fill (5.6333,2.60) circle (0.9pt); \fill (6.9333,2.60) circle (0.9pt);
+\draw[thick] (5.6333,1.34) -- (8.2333,1.34); \node[font=\tiny,above] at (6.9333,1.26) {19};
+\fill (5.6333,1.34) circle (0.9pt); \fill (8.2333,1.34) circle (0.9pt);
+\draw[thick] (6.0667,3.02) -- (7.3667,3.02); \node[font=\tiny,above] at (6.7167,2.94) {20};
+\fill (6.0667,3.02) circle (0.9pt); \fill (7.3667,3.02) circle (0.9pt);
+\draw[thick] (6.0667,2.18) -- (8.6667,2.18); \node[font=\tiny,above] at (7.3667,2.10) {21};
+\fill (6.0667,2.18) circle (0.9pt); \fill (8.6667,2.18) circle (0.9pt);
+\draw[thick] (6.5000,3.86) -- (7.8000,3.86); \node[font=\tiny,above] at (7.1500,3.78) {22};
+\fill (6.5000,3.86) circle (0.9pt); \fill (7.8000,3.86) circle (0.9pt);
+\draw[thick] (6.9333,4.28) -- (8.2333,4.28); \node[font=\tiny,above] at (7.5833,4.20) {23};
+\fill (6.9333,4.28) circle (0.9pt); \fill (8.2333,4.28) circle (0.9pt);
+\draw[thick] (6.9333,1.76) -- (9.5333,1.76); \node[font=\tiny,above] at (8.2333,1.68) {24};
+\fill (6.9333,1.76) circle (0.9pt); \fill (9.5333,1.76) circle (0.9pt);
+\draw[thick] (7.3667,2.60) -- (8.6667,2.60); \node[font=\tiny,above] at (8.0167,2.52) {25};
+\fill (7.3667,2.60) circle (0.9pt); \fill (8.6667,2.60) circle (0.9pt);
+\draw[thick] (7.3667,0.50) -- (9.9667,0.50); \node[font=\tiny,above] at (8.6667,0.42) {26};
+\fill (7.3667,0.50) circle (0.9pt); \fill (9.9667,0.50) circle (0.9pt);
+\draw[thick] (7.8000,3.02) -- (9.1000,3.02); \node[font=\tiny,above] at (8.4500,2.94) {27};
+\fill (7.8000,3.02) circle (0.9pt); \fill (9.1000,3.02) circle (0.9pt);
+\draw[thick] (7.8000,0.92) -- (10.4000,0.92); \node[font=\tiny,above] at (9.1000,0.84) {28};
+\fill (7.8000,0.92) circle (0.9pt); \fill (10.4000,0.92) circle (0.9pt);
+\draw[thick] (8.2333,3.86) -- (9.5333,3.86); \node[font=\tiny,above] at (8.8833,3.78) {29};
+\fill (8.2333,3.86) circle (0.9pt); \fill (9.5333,3.86) circle (0.9pt);
+\draw[thick] (8.2333,3.44) -- (10.8333,3.44); \node[font=\tiny,above] at (9.5333,3.36) {30};
+\fill (8.2333,3.44) circle (0.9pt); \fill (10.8333,3.44) circle (0.9pt);
+\draw[thick] (8.6667,4.28) -- (9.9667,4.28); \node[font=\tiny,above] at (9.3167,4.20) {31};
+\fill (8.6667,4.28) circle (0.9pt); \fill (9.9667,4.28) circle (0.9pt);
+\draw[thick] (8.6667,1.34) -- (11.2667,1.34); \node[font=\tiny,above] at (9.9667,1.26) {32};
+\fill (8.6667,1.34) circle (0.9pt); \fill (11.2667,1.34) circle (0.9pt);
+\draw[thick] (9.1000,2.60) -- (10.4000,2.60); \node[font=\tiny,above] at (9.7500,2.52) {33};
+\fill (9.1000,2.60) circle (0.9pt); \fill (10.4000,2.60) circle (0.9pt);
+\draw[thick] (9.9667,3.86) -- (11.2667,3.86); \node[font=\tiny,above] at (10.6167,3.78) {34};
+\fill (9.9667,3.86) circle (0.9pt); \fill (11.2667,3.86) circle (0.9pt);
+\draw[thick] (10.4000,4.28) -- (11.7000,4.28); \node[font=\tiny,above] at (11.0500,4.20) {35};
+\fill (10.4000,4.28) circle (0.9pt); \fill (11.7000,4.28) circle (0.9pt);
+\draw[thick] (11.2667,3.44) -- (12.5667,3.44); \node[font=\tiny,above] at (11.9167,3.36) {36};
+\fill (11.2667,3.44) circle (0.9pt); \fill (12.5667,3.44) circle (0.9pt);
+\draw[thick] (11.7000,3.86) -- (13.0000,3.86); \node[font=\tiny,above] at (12.3500,3.78) {37};
+\fill (11.7000,3.86) circle (0.9pt); \fill (13.0000,3.86) circle (0.9pt);
+\draw[->] (0,0) -- (13.4000,0);
+\draw (0.0000,0.06) -- (0.0000,-0.06) node[below,font=\scriptsize] {0};
+\draw (1.3000,0.06) -- (1.3000,-0.06) node[below,font=\scriptsize] {1};
+\draw (2.6000,0.06) -- (2.6000,-0.06) node[below,font=\scriptsize] {2};
+\draw (3.9000,0.06) -- (3.9000,-0.06) node[below,font=\scriptsize] {3};
+\draw (5.2000,0.06) -- (5.2000,-0.06) node[below,font=\scriptsize] {4};
+\draw (6.5000,0.06) -- (6.5000,-0.06) node[below,font=\scriptsize] {5};
+\draw (7.8000,0.06) -- (7.8000,-0.06) node[below,font=\scriptsize] {6};
+\draw (9.1000,0.06) -- (9.1000,-0.06) node[below,font=\scriptsize] {7};
+\draw (10.4000,0.06) -- (10.4000,-0.06) node[below,font=\scriptsize] {8};
+\draw (11.7000,0.06) -- (11.7000,-0.06) node[below,font=\scriptsize] {9};
+\draw (13.0000,0.06) -- (13.0000,-0.06) node[below,font=\scriptsize] {10};
+\end{tikzpicture}
+\caption{The $37$ intervals $[\alpha_i/3,\beta_i/3]$ of $P_{37}$, drawn to scale and labelled by $i$. Intervals in one row are disjoint.}\label{fig:S37}
+\end{figure}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{rl}
+$L_1$: & 2 3 1 9 7 8 5 6 4 15 14 11 13 12 10 21 22 19 20 18 16 28 26 27 24 25 23 17 32 29 34 33 31 35 30 37 36\\
+$L_2$: & 1 2 3 4 5 6 7 8 9 10 17 16 12 18 19 13 20 21 11 14 23 24 25 26 22 15 30 31 32 33 29 27 35 34 28 36 37\\
+$L_3$: & 1 2 3 4 8 9 10 11 12 6 13 14 15 5 16 17 7 22 23 24 18 25 26 20 21 27 28 29 30 19 31 35 33 36 34 32 37\\
+$L_4$: & 1 4 3 5 6 7 2 10 11 12 13 8 14 15 16 17 18 19 9 20 27 28 22 29 30 23 31 32 21 25 33 24 34 26 36 37 35\\
+\end{tabular}
+\caption{A realizer of $P_{37}$: four linear extensions, listed from bottom to top, in the labels of Table~\ref{tab:S37}.}\label{tab:realizer}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Dividing the intervals of Table~\ref{tab:S37} by $3$ gives lengths $1$ and $2$, so $P_{37}\in\cC(2)$; by Lemma~\ref{lem:noplus} it contains no induced $\pp{4}+\pp{1}$. Each $L_j$ of Table~\ref{tab:realizer} is a linear extension of $P_{37}$, and every incomparable pair is reversed by one of them, so $\dim P_{37}\le4$; this also follows from $D(2)\le4$ \cite[Theorem~6.1]{BW24}. The bound $\dim P_{37}\ge4$ is the statement that the critical pairs of $P_{37}$ admit no $3$-colouring without a monochromatic alternating cycle (Corollary~\ref{cor:colouring}); this was decided by computer (Section~\ref{sec:comp}). For each of the $37$ elements $x$, the programs constructed and checked a realizer of $P_{37}-x$ of size $3$, and $\dim(P_{37}-x)\ge\dim P_{37}-1=3$ by Theorem~\ref{thm:hiraguchi}. Finally $D(2)\ge\dim P_{37}=4$ and $D(2)\le 4$ by \cite[Theorem~6.1]{BW24}.
+\end{proof}
+
+The lower bound needs only alternating cycles of length $2$. Let $\Gamma$ be the graph on the $201$ critical pairs of $P_{37}$ in which $(a,b)$ and $(a',b')$ are adjacent when $a\le b'$ and $a'\le b$, that is, when they form an alternating cycle of length $2$; it has $723$ edges. Every $3$-colouring of the critical pairs without a monochromatic alternating cycle would be a proper $3$-colouring of $\Gamma$, and $\Gamma$ has none. A proof that the corresponding propositional formula is unsatisfiable was checked by an independent proof checker and accompanies the paper (Section~\ref{sec:comp}). We have no short argument, readable by hand, that $\Gamma$ is not $3$-colourable.
+
+Since $P_{37}$ is an induced subposet of $G(30,\{3,6\})$, which lies in $\cC(2)$, the grid $G(30,\{3,6\})$ on $53$ intervals also has dimension $4$.
+
+\begin{remark}\label{rem:T40}
+The same grid contains a second irreducible $4$-dimensional order, on the $40$ intervals
+$[1,4]$, $[2,5]$, $[3,6]$, $[4,10]$, $[5,8]$, $[5,11]$, $[6,9]$, $[6,12]$, $[8,11]$, $[8,14]$, $[9,12]$, $[9,15]$, $[10,13]$, $[10,16]$, $[11,14]$, $[11,17]$, $[12,15]$, $[12,18]$, $[13,16]$, $[13,19]$, $[14,17]$, $[14,20]$, $[15,18]$, $[15,21]$, $[16,19]$, $[16,22]$, $[17,20]$, $[18,21]$, $[18,24]$, $[19,22]$, $[19,25]$, $[20,23]$, $[20,26]$, $[21,24]$, $[22,25]$, $[23,26]$, $[24,27]$, $[25,28]$, $[26,29]$, $[27,30]$.
+For this order too the graph of alternating cycles of length $2$ on the critical pairs has chromatic number $4$; a vertex-minimal $4$-chromatic subgraph that we found has $141$ vertices and involves all $40$ elements.
+\end{remark}
+
+\section{Shorter length ratios and the threshold}\label{sec:ratio}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\draw[thick] (0.000,0.40) -- (3.000,0.40); \fill (0.000,0.40) circle (0.9pt); \fill (3.000,0.40) circle (0.9pt);
+\draw[thick] (0.750,0.70) -- (3.750,0.70); \fill (0.750,0.70) circle (0.9pt); \fill (3.750,0.70) circle (0.9pt);
+\draw[thick] (1.500,1.00) -- (4.500,1.00); \fill (1.500,1.00) circle (0.9pt); \fill (4.500,1.00) circle (0.9pt);
+\draw[thick] (2.250,1.30) -- (5.250,1.30); \fill (2.250,1.30) circle (0.9pt); \fill (5.250,1.30) circle (0.9pt);
+\draw[thick] (3.000,1.60) -- (6.000,1.60); \fill (3.000,1.60) circle (0.9pt); \fill (6.000,1.60) circle (0.9pt);
+\draw[thick] (3.750,0.40) -- (6.750,0.40); \fill (3.750,0.40) circle (0.9pt); \fill (6.750,0.40) circle (0.9pt);
+\draw[thick] (4.500,0.70) -- (7.500,0.70); \fill (4.500,0.70) circle (0.9pt); \fill (7.500,0.70) circle (0.9pt);
+\draw[thick] (5.250,1.00) -- (8.250,1.00); \fill (5.250,1.00) circle (0.9pt); \fill (8.250,1.00) circle (0.9pt);
+\draw[thick] (6.000,1.30) -- (9.000,1.30); \fill (6.000,1.30) circle (0.9pt); \fill (9.000,1.30) circle (0.9pt);
+\node[font=\scriptsize,anchor=west] at (9.300,1.00) {length 4};
+\draw[thick] (0.000,2.25) -- (4.500,2.25); \fill (0.000,2.25) circle (0.9pt); \fill (4.500,2.25) circle (0.9pt);
+\draw[thick] (0.750,2.55) -- (5.250,2.55); \fill (0.750,2.55) circle (0.9pt); \fill (5.250,2.55) circle (0.9pt);
+\draw[thick] (1.500,2.85) -- (6.000,2.85); \fill (1.500,2.85) circle (0.9pt); \fill (6.000,2.85) circle (0.9pt);
+\draw[thick] (2.250,3.15) -- (6.750,3.15); \fill (2.250,3.15) circle (0.9pt); \fill (6.750,3.15) circle (0.9pt);
+\draw[thick] (3.000,3.45) -- (7.500,3.45); \fill (3.000,3.45) circle (0.9pt); \fill (7.500,3.45) circle (0.9pt);
+\draw[thick] (3.750,3.75) -- (8.250,3.75); \fill (3.750,3.75) circle (0.9pt); \fill (8.250,3.75) circle (0.9pt);
+\draw[thick] (4.500,4.05) -- (9.000,4.05); \fill (4.500,4.05) circle (0.9pt); \fill (9.000,4.05) circle (0.9pt);
+\node[font=\scriptsize,anchor=west] at (9.300,3.15) {length 6};
+\draw[->] (0,0) -- (9.300,0);
+\draw (0.000,0.06) -- (0.000,-0.06) node[below,font=\scriptsize] {0};
+\draw (0.750,0.06) -- (0.750,-0.06) node[below,font=\scriptsize] {1};
+\draw (1.500,0.06) -- (1.500,-0.06) node[below,font=\scriptsize] {2};
+\draw (2.250,0.06) -- (2.250,-0.06) node[below,font=\scriptsize] {3};
+\draw (3.000,0.06) -- (3.000,-0.06) node[below,font=\scriptsize] {4};
+\draw (3.750,0.06) -- (3.750,-0.06) node[below,font=\scriptsize] {5};
+\draw (4.500,0.06) -- (4.500,-0.06) node[below,font=\scriptsize] {6};
+\draw (5.250,0.06) -- (5.250,-0.06) node[below,font=\scriptsize] {7};
+\draw (6.000,0.06) -- (6.000,-0.06) node[below,font=\scriptsize] {8};
+\draw (6.750,0.06) -- (6.750,-0.06) node[below,font=\scriptsize] {9};
+\draw (7.500,0.06) -- (7.500,-0.06) node[below,font=\scriptsize] {10};
+\draw (8.250,0.06) -- (8.250,-0.06) node[below,font=\scriptsize] {11};
+\draw (9.000,0.06) -- (9.000,-0.06) node[below,font=\scriptsize] {12};
+\end{tikzpicture}
+\caption{The grid $G(12,\{4,6\})$: all intervals $[\xi,\xi+4]$ and $[\xi,\xi+6]$ with integer $\xi\ge0$ inside the window $[0,12]$, drawn to scale. Scaled by $1/4$ it has lengths $1$ and $3/2$. The grids of Theorem~\ref{thm:B} and Proposition~\ref{prop:windows} have the same shape, with lengths $p$ and $p+2$ and longer windows.}\label{fig:grid}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+For $p\in\{8,10,12,14,24\}$ the grid $G(N,\{p,p+2\})$ of the statement lies in $\cC((p+2)/p)\subseteq\cC(2)$, so its dimension is at most $4$ \cite[Theorem~6.1]{BW24}; these grids have $166$, $220$, $264$, $308$ and $450$ elements. That none of them has dimension at most $3$ was decided by computer (Section~\ref{sec:comp}). A representation of $G(249,\{24,26\})$ by $450$ closed intervals whose endpoints are rational numbers with denominators dividing $10^6$, with smallest length $1$ and largest length $1034103/10^6=\tzero$, was found by linear programming and then checked in exact arithmetic on all ordered pairs of intervals; it accompanies the paper. So $G(249,\{24,26\})\in\cC(\tzero)$, and since $\cC(t)$ grows with $t$, every $\cC(t)$ with $t\ge\tzero$ contains this grid. For $\tzero\le t\le2$ this gives $4\le D(t)\le D(2)=4$.
+\end{proof}
+
+Without the computed representation, Lemma~\ref{lem:slot} below shows by hand that $G(249,\{24,26\})$ lies in $\cC(t)$ for every $t>26/25$. The windows of the first four grids in Theorem~\ref{thm:B} are not the smallest possible. Since $G(N,\Lambda)$ is an induced subposet of $G(N+1,\Lambda)$, its dimension does not decrease with $N$. For twelve pairs of lengths we determined the least window.
+
+\begin{proposition}\label{prop:windows}
+Let $3\le p\le14$. Then $G(N,\{p,p+2\})$ has dimension $4$ if and only if $N\ge10p+9$. Moreover $G(N,\{2,4\})$ has dimension at most $3$ for $N\le80$.
+\end{proposition}
+
+The upper bounds $3$ in Proposition~\ref{prop:windows} rest on realizers of size $3$ of $G(10p+8,\{p,p+2\})$ and of $G(80,\{2,4\})$, constructed and checked by the programs; the lower bounds $4$ are computed as in Theorem~\ref{thm:B}, and the upper bound $4$ is \cite[Theorem~6.1]{BW24}, because $(p+2)/p\le2$. The smallest of these $4$-dimensional grids, $G(39,\{3,5\})$, has $72$ elements. The grid $G(80,\{2,4\})$ has length ratio $2$ and dimension at most $3$, while $G(30,\{3,6\})$, with the same ratio, has dimension $4$. So the dimension of a grid depends on the lengths themselves and on the window, not only on the ratio of the lengths, and the grids give only upper bounds on $t^*$. The following proposition shows that grids nevertheless reach $D(t)$ for every $t$.
+
+\begin{proposition}\label{prop:universal}
+For every real $t\ge1$,
+\[
+D(t)=\sup\bigl\{\dim G(N,\{p,p+1,\dots,\lfloor pt\rfloor\}) : p\ge1,\ N\ge1\bigr\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Dividing the endpoints of $G(N,\{p,\dots,\lfloor pt\rfloor\})$ by $p$ gives lengths in $[1,t]$, so the supremum is at most $D(t)$.
+
+Conversely let $P\in\cC(t)$. If $\dim P\le2$, then $\dim P$ is at most the dimension of any grid that contains two incomparable elements, for instance $[0,p]$ and $[p,2p]$ in $G(2p,\{p,\dots,\lfloor pt\rfloor\})$, which has dimension at least $2$. So let $\dim P\ge3$, and let $\zeta=(l_x,r_x)_{x\in P}$ be a representation of $P$ with lengths in $[1,t]$. We use twice that a linear program with rational data that has an optimal solution has a rational one: the optimal solutions form a nonempty face of a polyhedron defined by rational inequalities, a minimal such face is the solution set of a system of linear equations with rational coefficients, and Gaussian elimination gives a rational solution of that system.
+
+For $T\ge1$ let $\Phi(T)$ be the system of weak inequalities $1\le r_x-l_x\le T$ for all $x$, $r_x\le l_y$ for $x<y$, and $r_x\ge l_y$, $r_y\ge l_x$ for $x\inc y$. The least $T_0$ for which $\Phi(T_0)$ has a solution is the optimum of a linear program with rational data, attained because $T\ge1$ on the feasible set, so $T_0$ is rational, and $T_0\le t$ because $\zeta$ solves $\Phi(t)$. Let $\zeta'$ solve $\Phi(T_0)$. If $T_0<t$, choose a rational $t'$ with $T_0<t'\le t$, and if $T_0=t$, put $t'=t$. For $\mu\in(0,1]$ the point $\mu\zeta+(1-\mu)\zeta'$ satisfies $r_x<l_y$ for $x<y$, because $\zeta$ satisfies it strictly and $\zeta'$ weakly, satisfies the weak inequalities of incomparable pairs and the lower bounds on lengths, and has lengths at most $\mu t+(1-\mu)T_0$; for $\mu$ small this is at most $t'$ (for $T_0=t$ every $\mu$ will do). So $P\in\cC(t')$ with $t'\le t$ rational.
+
+Next, maximise $e$ subject to $e\le1$, $l_y-r_x\ge e$ for $x<y$, $r_x\ge l_y$ and $r_y\ge l_x$ for $x\inc y$, and $1\le r_x-l_x\le t'$ for all $x$. The data are rational, the program is feasible with a positive value of $e$ by the previous paragraph, and its value is at most $1$. A rational optimal solution has $e>0$ and is a representation of $P$ with rational endpoints and lengths in $[1,t']$. Multiplying by a common denominator $p$ and translating gives a representation with integer endpoints in some $[0,N]$ and integer lengths in $[p,pt']\subseteq[p,pt]$, that is, in $\{p,\dots,\lfloor pt\rfloor\}$. Elements with the same interval are twins. Deleting all but one element of each such class gives, by Lemma~\ref{lem:twin} and $\dim P\ge3$, an order of the same dimension, and it is an induced subposet of $G(N,\{p,\dots,\lfloor pt\rfloor\})$. So $\dim P$ is at most the supremum.
+\end{proof}
+
+\begin{remark}\label{rem:R}
+A family of orders that lies in every $\cC(t)$ with $t>1$ would be a natural place to look for $t^*=1$. For integers $W,J\ge1$ and $\Delta\subseteq\{0,\dots,J\}$ let $R(W,J,\Delta)$ be the poset on the triples $(i,j,k)$ with $0\le i<W$, $0\le j\le k\le J$ and $k-j\in\Delta$, in which $(i,j,k)<(i',j',k')$ if and only if $i'\ge i+2$, or $i'=i+1$ and $j'>k$. For $0<\theta<1/J$, the intervals $[i+j\theta,\,i+1+k\theta]$ represent $R(W,J,\Delta)$: indeed $i+1+k\theta<i'+j'\theta$ if and only if $i'-i-1>(k-j')\theta$, and $|(k-j')\theta|\le J\theta<1$, so this holds when $i'\ge i+2$, fails when $i'\le i$, and for $i'=i+1$ holds if and only if $j'>k$. The lengths $1+(k-j)\theta$ lie in $[1,1+J\theta]$, so $R(W,J,\Delta)\in\cC(t)$ for every $t>1$. A $4$-dimensional $R(W,J,\Delta)$ would prove $t^*=1$; we do not know one.
+\end{remark}
+
+The ratio $q/p$ of the two lengths of a grid $G(N,\{p,q\})$ is not the smallest length ratio with which this order can be represented.
+
+\begin{lemma}\label{lem:slot}
+Let $0<p<q$ be integers and $N\ge1$. Then $G(N,\{p,q\})\in\cC(t)$ for every $t>q/(p+1)$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma>0$. Map each interval $[\xi,\xi+p]$ of the grid to $[\xi(1+\gamma),\,(\xi+p)(1+\gamma)+1]$ and each interval $[\xi,\xi+q]$ to $[\xi(1+\gamma)+\tfrac12,\,(\xi+q)(1+\gamma)+\tfrac12]$. For an integer $v$ let $Z_v=[v(1+\gamma),\,v(1+\gamma)+1]$. Since $\gamma>0$, the intervals $Z_v$ are pairwise disjoint and $Z_v$ lies to the left of $Z_{v+1}$. An endpoint with value $v$ in the grid is mapped into $Z_v$: a left endpoint to the left end of $Z_v$ or to its midpoint, a right endpoint to the right end of $Z_v$ or to its midpoint. Let $x,y$ be intervals of the grid, let $r$ be the right endpoint of $x$ and $l$ the left endpoint of $y$, and let $r'$ and $l'$ be their images. If $r<l$, then $r'\in Z_r$ lies to the left of $l'\in Z_l$. If $r>l$, then $r'>l'$ in the same way. If $r=l$, then $r'$ is the midpoint or the right end of $Z_r$ and $l'$ is the left end or the midpoint of $Z_r$, so $r'\ge l'$. Hence $r'<l'$ if and only if $r<l$, and the new intervals represent $G(N,\{p,q\})$. Their lengths are $p(1+\gamma)+1$ and $q(1+\gamma)$, and the second is the larger because $q\ge p+1$. Dividing all endpoints by $p(1+\gamma)+1$ gives lengths in $[1,\,q(1+\gamma)/(p(1+\gamma)+1)]$. The upper end decreases to $q/(p+1)$ as $\gamma\to0$.
+\end{proof}
+
+So $G(N,\{p,p+2\})$ lies in $\cC(t)$ for every $t>(p+2)/(p+1)$, and not only for $t\ge(p+2)/p$. In particular $G(30,\{3,6\})$, and with it $P_{37}$ and the order of Remark~\ref{rem:T40}, lie in $\cC(t)$ for every $t>3/2$. The bound of Lemma~\ref{lem:slot} is not best possible either: linear programming gives representations with rational endpoints and lengths in $[1,\tzero]$ for $G(249,\{24,26\})$, where $26/25=1.04$, in $[1,1.208348]$ for $G(39,\{3,5\})$, where $5/4=1.25$, and in $[1,1.400018]$ for $P_{37}$; each was checked in exact arithmetic. In a grid, two lengths that differ by $1$ never suffice for dimension $4$:
+
+\begin{lemma}\label{lem:coarse}
+Let $\mu>0$ and $\lambda$ be real numbers, and let $P$ be the interval order of a finite family of closed intervals whose endpoints all lie in $\mu\mathbb{Z}$ and whose lengths all lie in $[\lambda,\lambda+2\mu)$. Then $P$ contains no induced $\pp{3}+\pp{1}$, and $\dim P\le3$. In particular $\dim G(N,\{p,p+1\})\le3$ for all $p\ge1$ and $N\ge1$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $a<b<c$ is a chain and $d$ is incomparable to $a$, $b$ and $c$. Then $l_d\le r_a$ and $r_d\ge l_c$. Since $r_a<l_b$ and $r_b<l_c$ and all endpoints lie in $\mu\mathbb{Z}$, we have $l_b-r_a\ge\mu$ and $l_c-r_b\ge\mu$. So
+\[
+r_d-l_d\ \ge\ l_c-r_a\ =\ (l_c-r_b)+(r_b-l_b)+(l_b-r_a)\ \ge\ (r_b-l_b)+2\mu\ \ge\ \lambda+2\mu,
+\]
+which contradicts $r_d-l_d<\lambda+2\mu$. An interval order with no induced $\pp{3}+\pp{1}$ has dimension at most $3$ by Theorem~\ref{thm:D} with $s=1$ and $m=2$ (Remark~\ref{rem:special}). For $G(N,\{p,p+1\})$ take $\mu=1$ and $\lambda=p$.
+\end{proof}
+
+Hence a grid $G(N,\{p,q\})$ of two lengths can have dimension $4$ only if $q\ge p+2$. Finally we describe the orders that lie in every $\cC(t)$ with $t>1$. For integers $W,M\ge1$ and $J\ge0$ let $Q(W,M,J)$ be the set of triples $(\sigma,\alpha,\beta)$ of integers with $0\le\sigma<W$ and $0\le\alpha,\beta\le J$, with $(\sigma,\alpha,\beta)<(\sigma',\alpha',\beta')$ if and only if $\sigma'-\sigma>M$, or $\sigma'-\sigma=M$ and $\alpha'>\beta$.
+
+\begin{proposition}\label{prop:Q}
+Every $Q(W,M,J)$ is an interval order that lies in $\cC(t)$ for every $t>1$. Conversely, every interval order that lies in $\cC(t)$ for every $t>1$ is isomorphic to an induced subposet of some $Q(W,M,J)$.
+\end{proposition}
+
+\begin{proof}
+Let $K>J$ be an integer and assign to $(\sigma,\alpha,\beta)$ the interval $[K\sigma+\alpha,\,K(\sigma+M)+\beta]$, of length $KM+\beta-\alpha\ge KM-J>0$. Now $K(\sigma+M)+\beta<K\sigma'+\alpha'$ if and only if $K(\sigma'-\sigma-M)>\beta-\alpha'$, and $|\beta-\alpha'|\le J<K$; so this holds when $\sigma'-\sigma>M$, fails when $\sigma'-\sigma<M$, and for $\sigma'-\sigma=M$ holds if and only if $\alpha'>\beta$. So these intervals represent $Q(W,M,J)$, which is therefore an interval order. The lengths lie in $[KM-J,KM+J]$, and $(KM+J)/(KM-J)\to1$ as $K\to\infty$, so $Q(W,M,J)\in\cC(t)$ for every $t>1$.
+
+Conversely, let $P$ have $n$ elements and lie in $\cC(t)$ for every $t>1$, and let $\Phi(T)$ and $T_0$ be as in the proof of Proposition~\ref{prop:universal}. Then $T_0\le t$ for every $t>1$, so $T_0=1$, and $\Phi(1)$ has a solution; since its data are rational, it has a rational solution $(l_x,r_x)_{x\in P}$. In it $r_x=l_x+1$ for all $x$, $l_y-l_x\ge1$ for $x<y$, and $|l_y-l_x|\le1$ for $x\inc y$. Let $M$ be a common denominator of the numbers $l_x$ and put $\sigma_x=M(l_x-\min_zl_z)$, a nonnegative integer. Then $\sigma_y-\sigma_x\ge M$ for $x<y$ and $|\sigma_y-\sigma_x|\le M$ for $x\inc y$. Fix a distinguishing representation of $P$ (Lemma~\ref{lem:dist}) and let $\alpha_x$ and $\beta_x$ be the numbers of its $2n$ endpoints that are smaller than the left and than the right endpoint of $x$; so $x<y$ if and only if $\beta_x<\alpha_y$. Put $W=1+\max_x\sigma_x$ and $J=2n-1$, and map $x$ to $(\sigma_x,\alpha_x,\beta_x)\in Q(W,M,J)$. This map is injective because the numbers $\alpha_x$ are distinct. If $x<y$, then either $\sigma_y-\sigma_x>M$, or $\sigma_y-\sigma_x=M$ and $\alpha_y>\beta_x$; in both cases the image of $x$ lies below the image of $y$. If the image of $x$ lies below the image of $y$ because $\sigma_y-\sigma_x>M$, then $x$ and $y$ are not incomparable, and $y<x$ would give $\sigma_x-\sigma_y\ge M>0$; so $x<y$. If it does because $\sigma_y-\sigma_x=M$ and $\alpha_y>\beta_x$, then $x<y$ by the choice of $\alpha$ and $\beta$. So $P$ is isomorphic to the subposet induced on the image.
+\end{proof}
+
+In the second half of Proposition~\ref{prop:Q} one can always take $M=1$. Let $(l_x,r_x)_{x\in P}$ be any real solution of $\Phi(1)$ and put $\sigma_x=\lfloor l_x\rfloor-\min_z\lfloor l_z\rfloor$. If $x<y$, then $l_y\ge l_x+1$ and so $\sigma_y-\sigma_x\ge1$; if $x\inc y$, then $|l_y-l_x|\le1$ and so $|\sigma_y-\sigma_x|\le1$. The rest of the proof applies with these $\sigma_x$ and $M=1$, and it does not use that the solution is rational. (The system $\Phi(1)$ is a system of difference constraints with integer bounds; compare the remark on total unimodularity in \cite[Section~3]{Isa93}.) So the interval orders that lie in $\cC(t)$ for every $t>1$ are the induced subposets of the orders $Q(W,1,J)$, and every $Q(W,M,J)$ is isomorphic to an induced subposet of some $Q(W',1,J')$.
+
+The orders $R(W,J,\Delta)$ of Remark~\ref{rem:R} are the subposets of $Q(W,1,J)$ induced on the triples with $\alpha\le\beta$ and $\beta-\alpha\in\Delta$. By Proposition~\ref{prop:Q}, some fixed order of dimension $4$ lies in every $\cC(t)$ with $t>1$ if and only if some $Q(W,M,J)$ has dimension $4$, and then some $Q(W,1,J)$ has. For $(W,M,J)=(10,1,3)$, $(12,2,3)$, $(14,3,3)$ and $(16,5,2)$ the order $Q(W,M,J)$ has dimension at most $3$: after the removal of twins it has $136$, $144$, $152$ and $84$ elements, and the program found and checked a realizer of size $3$.
+
+\section{Small interval orders}\label{sec:census}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+By Lemma~\ref{lem:twin} it suffices to show that every interval order without twins on at most $12$ elements has dimension at most $3$. We enumerated these orders up to isomorphism, and for each of them the program constructed a realizer of size at most $3$ and checked it against the order (Section~\ref{sec:comp}). The second statement follows from Theorem~\ref{thm:A}.
+\end{proof}
+
+Table~\ref{tab:census} lists the numbers. The counts of all interval orders agree with the Fishburn numbers, OEIS A022493, described there as the numbers of nonisomorphic interval orders on $n$ unlabelled points \cite{OEIS22493}, and the counts of orders without twins agree with OEIS A138265 \cite{OEIS138265}, the number of upper triangular $0$-$1$ matrices with $n$ ones and no zero row or column. The smallest $3$-dimensional interval orders have $7$ elements.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrrr}
+$n$ & interval orders & without twins & dimension $1$ & dimension $2$ & dimension $3$\\\hline
+1 & 1 & 1 & 1 & 0 & 0\\
+2 & 2 & 1 & 1 & 0 & 0\\
+3 & 5 & 2 & 1 & 1 & 0\\
+4 & 15 & 5 & 1 & 4 & 0\\
+5 & 53 & 16 & 1 & 15 & 0\\
+6 & 217 & 61 & 1 & 60 & 0\\
+7 & 1014 & 271 & 1 & 264 & 6\\
+8 & 5335 & 1372 & 1 & 1263 & 108\\
+9 & 31240 & 7795 & 1 & 6452 & 1342\\
+10 & 201608 & 49093 & 1 & 34663 & 14429\\
+11 & 1422074 & 339386 & 1 & 193693 & 145692\\
+12 & 10886503 & 2554596 & 1 & 1116953 & 1437642\\
+\end{tabular}
+\caption{Interval orders on $n$ elements up to isomorphism, those without twins, and the dimensions of the latter.}\label{tab:census}
+\end{table}
+
+\section{Upper bounds}\label{sec:upper}
+
+The first lemma is \cite[Lemma~6.2]{BW24}, stated there with a reference to the case $k=3$ \cite[Lemma~4.1]{BW24}; we include a proof for all $k$.
+
+\begin{lemma}\label{lem:ranks}
+Let $k\ge3$ and let $P$ have no induced $\pp{k}+\pp{1}$. If $j\ge i+k-1$, then every element of $A_i$ lies below every element of $A_j$.
+\end{lemma}
+
+\begin{proof}
+It suffices to treat $j=i+k-1$: for larger $j$ an element of $A_j$ lies above an element of $A_{i+k-1}$ (Section~\ref{sec:prelim}). Let $x\in A_i$ and $y\in A_{i+k-1}$. Choose $w_{i+k-2}\in A_{i+k-2}$ below $y$, then $w_{i+k-3}\in A_{i+k-3}$ below $w_{i+k-2}$, and so on down to $w_i\in A_i$; so $w_i<w_{i+1}<\dots<w_{i+k-2}<y$ is a chain of $k$ elements. Suppose $x\not<y$. Then $y<x$ is impossible because $\rank(y)>\rank(x)$, so $x\inc y$. If $x<w_\nu$ for some $\nu$, then $x<y$; if $w_\nu<x$ for some $\nu\ge i$, then $\rank(x)>\nu\ge i$. Both are excluded, and $x\neq w_i$ because $w_i<y$. So $x$ is incomparable to every element of the chain, which is an induced $\pp{k}+\pp{1}$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:critrank}
+If $(a,b)$ is a critical pair, then $\rank(a)\le\rank(b)$.
+\end{lemma}
+
+\begin{proof}
+$\rank(a)=1+\max\{\rank(z):z\in \Dn(a)\}$ and $\Dn(a)\subseteq \Dn(b)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Fix a distinguishing representation $I(x)=[l_x,r_x]$ of $P$ (Lemma~\ref{lem:dist}). For $c=1,\dots,m$ put $\varphi_c(x)=r_x$ if $c\in S_{\rank(x)}$ and $\varphi_c(x)=l_x$ otherwise. The map $\varphi_c$ is injective because the endpoints are distinct, and $\varphi_c(x)\in I(x)$. If $x<y$ then $\varphi_c(x)\le r_x<l_y\le \varphi_c(y)$. So ordering $P$ by increasing $\varphi_c$ gives a linear extension $L_c$. Let $L_{m+1}$ list $A_1$, then $A_2$, and so on up to $A_h$, each $A_i$ in the reverse of its order in $L_1$; this is a linear extension because $x<y$ implies $\rank(x)<\rank(y)$.
+
+Let $(a,b)$ be a critical pair and $i=\rank(a)$, $j=\rank(b)$. By Lemma~\ref{lem:critrank}, $i\le j$. By Lemma~\ref{lem:ranks} applied with $s+2\ge3$ in place of $k$, $j\ge i+s+1$ would give $a<b$; so $0\le j-i\le s$. If $j=i$, then $L_1$ and $L_{m+1}$ order $a$ and $b$ oppositely, and one of them reverses $(a,b)$. If $0<j-i\le s$, choose $c\in S_i\setminus S_j$. Then $\varphi_c(a)=r_a$ and $\varphi_c(b)=l_b$. Since $a\inc b$ the intervals $I(a)$ and $I(b)$ meet, so $l_b\le r_a$, and $l_b<r_a$ because the endpoints are distinct. So $L_c$ reverses $(a,b)$. By Lemma~\ref{lem:critical}, $L_1,\dots,L_{m+1}$ is a realizer.
+\end{proof}
+
+Only the reversal of critical pairs is needed, and only in one direction; this is what allows sets with more than one element on a rank.
+
+\begin{remark}\label{rem:special}
+With $s=1$, $m=2$ and $S_i$ alternating between $\{1\}$ and $\{2\}$, Theorem~\ref{thm:D} gives $\dim P\le3$ for interval orders with no induced $\pp{3}+\pp{1}$, which are the semiorders (Scott and Suppes, as quoted in \cite[Section~1.1]{BIT18}); this is Rabinovitch's theorem, and the realizer is the one of \cite[Theorem~7.6]{Tro97}. With $s=2$, $m=3$ and $S_i=\{i\bmod3\}$ (residues in $\{1,2,3\}$) it gives $D(2)\le4$, and the construction is the proof of \cite[Theorem~6.1]{BW24}. With $s=\lceil t\rceil$, $m=s+1$ and $S_i=\{i\bmod(s+1)\}$ it gives $D(t)\le\lceil t\rceil+2$, the bound announced in \cite[Section~6]{BW24}. With $s=h-1$ the condition on $P$ is empty, and listing $h\le2^m$ distinct subsets of $\{1,\dots,m\}$ in order of nonincreasing size gives $\dim P\le\lceil\lg h\rceil+1$ for interval orders of height $h\ge2$.
+\end{remark}
+
+\subsection*{Sequences of sets}
+
+Call a finite or infinite sequence $S_1,S_2,\dots$ of subsets of $[m]=\{1,\dots,m\}$ an \emph{$(m,s)$-sequence} if $S_i\not\subseteq S_j$ whenever $0<j-i\le s$. Any $s+1$ consecutive terms are distinct, so $s<2^m$. For $m\ge2$ let $g(m)$ be the largest $s$ for which an infinite $(m,s)$-sequence exists, and $H(m,s)$ the largest length of a finite $(m,s)$-sequence when no infinite one exists (by K\"onig's lemma the lengths are then bounded). A periodic sequence is infinite, and every prefix of an $(m,s)$-sequence is an $(m,s)$-sequence. So if there is no $(m,s)$-sequence of some finite length, there is no infinite one either.
+
+\begin{proposition}\label{prop:g}
+\textup{(a)} $g(m)\ge\binom{m}{\lfloor m/2\rfloor}-1$ for every $m\ge2$; in particular $g(2)\ge1$, $g(3)\ge2$ and $g(4)\ge5$. Moreover $g(5)\ge10$.
+
+\textup{(b)} $g(2)=1$, $g(3)=2$ and $g(4)=5$. More precisely $H(2,2)=H(2,3)=H(2,4)=4$, $H(3,3)=10$, $H(3,4)=H(3,5)=8$ and $H(4,6)=24$.
+\end{proposition}
+
+\begin{proof}[Proof of \textup{(a)}]
+Let $\mathcal{A}$ be the family of $\lfloor m/2\rfloor$-subsets of $[m]$, an antichain of size $|\mathcal{A}|=\binom{m}{\lfloor m/2\rfloor}$, and repeat a fixed listing of $\mathcal{A}$ periodically. Any two terms at distance between $1$ and $|\mathcal{A}|-1$ are distinct sets of the same size, so neither contains the other; this is an infinite $(m,|\mathcal{A}|-1)$-sequence. For $m=2,3,4$ it gives the stated bounds $1$, $2$, $5$: for instance the sequence of period $6$
+\[
+\{2,3\},\ \{1,3\},\ \{1,4\},\ \{2,4\},\ \{1,2\},\ \{3,4\},\ \dots
+\]
+(Figure~\ref{fig:seq}) is an infinite $(4,5)$-sequence. For $m=5$ the sequence of period $12$
+\[
+\{4,5\},\{2,3,5\},\{3,5\},\{1,2,5\},\{1,5\},\{1,2,3\},\{1,3\},\{2,3,4\},\{3,4\},\{1,2,4\},\{1,4\},\{2,4,5\},\dots
+\]
+is an infinite $(5,10)$-sequence. Indeed, the terms at odd positions are six distinct $2$-sets and those at even positions are six distinct $3$-sets. Because of the period $12$, the positions $j$ with $0<j-i\le10$ are those with $j\not\equiv i$ and $j\not\equiv i-1\pmod{12}$. No set is contained in a different set of the same size or in a smaller set, so it remains to see that each $2$-set $S_i$ is contained in no $3$-set of the period other than $S_{i-1}$. This holds: the $3$-sets containing $\{4,5\}$, $\{3,5\}$, $\{1,5\}$, $\{1,3\}$, $\{3,4\}$ and $\{1,4\}$ are only $\{2,4,5\}$, $\{2,3,5\}$, $\{1,2,5\}$, $\{1,2,3\}$, $\{2,3,4\}$ and $\{1,2,4\}$, respectively, each of which is the term just before.
+\end{proof}
+
+Part (b) is computed: for each pair $(m,s)$ listed, a sequence of length $H(m,s)$ was found and checked, and the nonexistence of a sequence of length $H(m,s)+1$ was shown by exhaustive search (Section~\ref{sec:comp}). In particular there is no infinite $(3,3)$-sequence and no infinite $(4,6)$-sequence, which together with (a) gives the values of $g$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\draw (0.00,1.35) circle (2.6pt);
+\fill (0.00,0.90) circle (2.6pt);
+\fill (0.00,0.45) circle (2.6pt);
+\draw (0.00,0.00) circle (2.6pt);
+\node[font=\scriptsize] at (0.00,-0.45) {1};
+\fill (0.55,1.35) circle (2.6pt);
+\draw (0.55,0.90) circle (2.6pt);
+\fill (0.55,0.45) circle (2.6pt);
+\draw (0.55,0.00) circle (2.6pt);
+\node[font=\scriptsize] at (0.55,-0.45) {2};
+\fill (1.10,1.35) circle (2.6pt);
+\draw (1.10,0.90) circle (2.6pt);
+\draw (1.10,0.45) circle (2.6pt);
+\fill (1.10,0.00) circle (2.6pt);
+\node[font=\scriptsize] at (1.10,-0.45) {3};
+\draw (1.65,1.35) circle (2.6pt);
+\fill (1.65,0.90) circle (2.6pt);
+\draw (1.65,0.45) circle (2.6pt);
+\fill (1.65,0.00) circle (2.6pt);
+\node[font=\scriptsize] at (1.65,-0.45) {4};
+\fill (2.20,1.35) circle (2.6pt);
+\fill (2.20,0.90) circle (2.6pt);
+\draw (2.20,0.45) circle (2.6pt);
+\draw (2.20,0.00) circle (2.6pt);
+\node[font=\scriptsize] at (2.20,-0.45) {5};
+\draw (2.75,1.35) circle (2.6pt);
+\draw (2.75,0.90) circle (2.6pt);
+\fill (2.75,0.45) circle (2.6pt);
+\fill (2.75,0.00) circle (2.6pt);
+\node[font=\scriptsize] at (2.75,-0.45) {6};
+\draw (3.30,1.35) circle (2.6pt);
+\fill (3.30,0.90) circle (2.6pt);
+\fill (3.30,0.45) circle (2.6pt);
+\draw (3.30,0.00) circle (2.6pt);
+\node[font=\scriptsize] at (3.30,-0.45) {7};
+\fill (3.85,1.35) circle (2.6pt);
+\draw (3.85,0.90) circle (2.6pt);
+\fill (3.85,0.45) circle (2.6pt);
+\draw (3.85,0.00) circle (2.6pt);
+\node[font=\scriptsize] at (3.85,-0.45) {8};
+\fill (4.40,1.35) circle (2.6pt);
+\draw (4.40,0.90) circle (2.6pt);
+\draw (4.40,0.45) circle (2.6pt);
+\fill (4.40,0.00) circle (2.6pt);
+\node[font=\scriptsize] at (4.40,-0.45) {9};
+\draw (4.95,1.35) circle (2.6pt);
+\fill (4.95,0.90) circle (2.6pt);
+\draw (4.95,0.45) circle (2.6pt);
+\fill (4.95,0.00) circle (2.6pt);
+\node[font=\scriptsize] at (4.95,-0.45) {10};
+\fill (5.50,1.35) circle (2.6pt);
+\fill (5.50,0.90) circle (2.6pt);
+\draw (5.50,0.45) circle (2.6pt);
+\draw (5.50,0.00) circle (2.6pt);
+\node[font=\scriptsize] at (5.50,-0.45) {11};
+\draw (6.05,1.35) circle (2.6pt);
+\draw (6.05,0.90) circle (2.6pt);
+\fill (6.05,0.45) circle (2.6pt);
+\fill (6.05,0.00) circle (2.6pt);
+\node[font=\scriptsize] at (6.05,-0.45) {12};
+\node[font=\scriptsize] at (-0.50,1.35) {1};
+\node[font=\scriptsize] at (-0.50,0.90) {2};
+\node[font=\scriptsize] at (-0.50,0.45) {3};
+\node[font=\scriptsize] at (-0.50,0.00) {4};
+\draw[dashed] (3.025,-0.25) -- (3.025,1.6);
+\end{tikzpicture}
+\caption{Two periods of the $(4,5)$-sequence of Proposition~\ref{prop:g}(a). Column $i$ shows $S_i$; a filled disc in row $c$ means $c\in S_i$. Every six consecutive columns contain the six $2$-subsets of $\{1,2,3,4\}$.}\label{fig:seq}
+\end{figure}
+
+\begin{remark}\label{rem:arc}
+For a digraph $Y$ the arc graph $\delta(Y)$ has the arcs of $Y$ as vertices, two arcs $(i,j)$ and $(j,j')$ being joined; a proper colouring of $\delta(Y)$ gives different colours to such consecutive arcs \cite[Section~1]{RTWZ18}. Let $\Pi_s$ be the digraph on the positive integers with an arc $(i,j)$ whenever $0<j-i\le s$. An infinite $(m,s)$-sequence gives a proper $m$-colouring of $\delta(\Pi_s)$: colour the arc $(i,j)$ by an element of $S_i\setminus S_j$; consecutive arcs $(i,j),(j,j')$ get a colour outside $S_j$ and a colour in $S_j$. Conversely, from a proper $m$-colouring let $S_i$ be the set of colours of the arcs leaving $i$; for $0<j-i\le s$ the colour of $(i,j)$ lies in $S_i$ and, differing from the colours of all arcs leaving $j$, not in $S_j$. So $g(m)$ is the largest $s$ for which $\delta(\Pi_s)$ is $m$-colourable. Ignoring directions, $\Pi_s$ has chromatic number $s+1$, and the theorem of Harner and Entringer that $\chi(\delta(Y))\le m$ whenever $\chi(Y)\le\binom{m}{\lfloor m/2\rfloor}$ (\cite{HE72}, as quoted in \cite[Theorem~1]{RTWZ18}) gives the bound (a). For symmetric digraphs Poljak and R\"odl determined $\chi(\delta(Y))$ from $\chi(Y)$ (\cite{PR81}, as quoted in \cite[Theorem~2]{RTWZ18}), while for directed graphs it depends on more than $\chi(Y)$ \cite[Section~1]{RTWZ18}; the value $g(5)\ge10>\binom{5}{2}-1$ is an instance.
+\end{remark}
+
+\subsection*{Consequences for \texorpdfstring{$\cC(t)$}{C(t)}}
+
+\begin{corollary}\label{cor:B}
+Let $m\ge2$ and $t\ge1$ with $\lceil t\rceil\le g(m)$. Then $D(t)\le m+1$. In particular $D(t)\le5$ for $t\le5$, $D(t)\le6$ for $t\le10$ and $D(t)\le7$ for $t\le19$.
+\end{corollary}
+
+\begin{proof}
+Let $P\in\cC(t)$ have height $h$ and put $s=\lceil t\rceil$. By Lemma~\ref{lem:noplus}, $P$ has no induced $(\pp{s}+\pp{2})+\pp{1}$. An infinite $(m,g(m))$-sequence is an $(m,s)$-sequence, and its first $h$ terms satisfy the hypothesis of Theorem~\ref{thm:D}. The particular cases use $g(4)\ge5$, $g(5)\ge10$ and $g(6)\ge\binom63-1=19$.
+\end{proof}
+
+For $t\le2$ Corollary~\ref{cor:B} gives $D(t)\le4$ with $g(3)=2$, which is \cite[Theorem~6.1]{BW24}; by Proposition~\ref{prop:g}(b) this is the best that Corollary~\ref{cor:B} gives with $m=3$.
+
+\begin{corollary}\label{cor:C}
+$D(25)\le7$, $D(100)\le8$, $D(625)\le9$ and $D(10^4)\le10$.
+\end{corollary}
+
+\begin{proof}
+Let $\rho>1$, $t>1$ and $q=\lceil\log_\rho t\rceil$, and let $P\in\cC(t)$ with a representation by lengths in $[1,t]$. Split $P$ into $X_1$, the elements of length in $[1,\rho]$, and $X_i$, those of length in $(\rho^{i-1},\rho^i]$, for $2\le i\le q$. Scaling by $\rho^{-(i-1)}$ shows that $P|_{X_i}\in\cC(\rho)$. By \cite[Theorem~3.3]{BW24}, which states $\dim P\le\max_i\dim(P|_{X_i})+2\lceil\lg q\rceil$ for every partition of an interval order into $q$ parts, $D(t)\le D(\rho)+2\lceil\lg q\rceil$. With $D(5)\le5$ and $D(10)\le6$ from Corollary~\ref{cor:B}: $D(25)\le5+2$ ($\rho=5$, $q=2$), $D(100)\le6+2$ ($\rho=10$, $q=2$), $D(625)\le5+4$ ($\rho=5$, $q=4$) and $D(10^4)\le6+4$ ($\rho=10$, $q=4$).
+\end{proof}
+
+The corresponding values of \cite[Theorem~6.3]{BW24} are $10$, $10$, $12$ and $12$. The next proposition is the comparison mentioned in the introduction. Let $f(n)$ be the largest dimension of an interval order of height at most $n$.
+
+\begin{proposition}\label{prop:blocks}
+For $t>1$, $D(t)\le2+f(\lceil t\rceil)\le3+\lceil\lg\lceil t\rceil\rceil$.
+\end{proposition}
+
+\begin{proof}
+Let $P\in\cC(t)$, $s=\lceil t\rceil\ge2$, and let $B_b=A_{(b-1)s+1}\cup\dots\cup A_{bs}$ be the blocks of $s$ consecutive ranks. If $x\in B_b$ and $y\in B_{b'}$ with $b'\ge b+2$, then $\rank(y)-\rank(x)\ge s+1$, so $x<y$ by Lemmas~\ref{lem:noplus} and~\ref{lem:ranks}. Hence the union $X_1$ of the blocks with odd index is the linear sum $B_1\oplus B_3\oplus\cdots$, every element of an earlier block lying below every element of a later one, and similarly for the union $X_2$ of the blocks with even index. A chain in $B_b$ has strictly increasing ranks, so each block has height at most $s$. Concatenating realizers of the blocks (repeating members so that all have the same size) gives a realizer of a linear sum, so $\dim P|_{X_1}\le f(s)$ and $\dim P|_{X_2}\le f(s)$. For a partition of an interval order into two parts the dimension is at most $2$ plus the larger dimension of the parts (\cite[Theorem~7.3]{Tro97}, \cite[Lemma~5.6]{KT00}; also the case of two parts of \cite[Theorem~3.3]{BW24}), so $\dim P\le f(s)+2$. Finally $f(s)\le\lceil\lg s\rceil+1$ by the last case of Remark~\ref{rem:special}.
+\end{proof}
+
+Rabinovitch bounded the dimension of an interval order in terms of its height (\cite{Rab78b}, as quoted in \cite[p.~320]{BRT76} and \cite[Abstract]{FHRT91}), and F\"uredi, Hajnal, R\"odl and Trotter proved $f(n)=\lg\lg n+(\tfrac12+o(1))\lg\lg\lg n$ \cite{FHRT91}. With this, Proposition~\ref{prop:blocks} gives $D(t)\le\lg\lg t+(\tfrac12+o(1))\lg\lg\lg t$ as $t\to\infty$, which for large $t$ is smaller than the bound of \cite[Theorem~6.3]{BW24} and than the bounds of Corollary~\ref{cor:C}. Theorem~\ref{thm:D} is therefore of interest for small $t$. Table~\ref{tab:D} compares the bounds for $t\le100$; the lower bound $4$ comes from Theorem~\ref{thm:B}, and $D(1)=3$ because semiorders have dimension at most $3$ and some semiorders have dimension $3$ \cite[Section~1]{KTY22}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccccc}
+$t$ & lower bound & upper bound & source of upper bound & \cite[Thm.~6.3]{BW24} & Prop.~\ref{prop:blocks}\\\hline
+$t=1$ & $3$ & $3$ & \cite[Thm.~7.6]{Tro97} & & \\
+$1<t<\tzero$ & $3$ & $4$ & \cite[Thm.~6.1]{BW24} & & $4$\\
+$\tzero\le t<2$ & $4$ & $4$ & \cite[Thm.~6.1]{BW24} & & $4$\\
+$t=2$ & $4$ & $4$ & \cite[Thm.~6.1]{BW24} & $4$ & $4$\\
+$2<t\le3$ & $4$ & $5$ & Cor.~\ref{cor:B} & $6$ & $5$\\
+$3<t\le4$ & $4$ & $5$ & Cor.~\ref{cor:B} & $6$ & $5$\\
+$4<t\le5$ & $4$ & $5$ & Cor.~\ref{cor:B} & $8$ & $6$\\
+$5<t\le8$ & $4$ & $6$ & Cor.~\ref{cor:B} & $8$ & $6$\\
+$8<t\le10$ & $4$ & $6$ & Cor.~\ref{cor:B} & $8$ & $7$\\
+$10<t\le16$ & $4$ & $7$ & Cor.~\ref{cor:B} & $8$ & $7$\\
+$16<t\le19$ & $4$ & $7$ & Cor.~\ref{cor:B} & $10$ & $8$\\
+$19<t\le25$ & $4$ & $7$ & Cor.~\ref{cor:C} & $10$ & $8$\\
+$25<t\le32$ & $4$ & $8$ & Cor.~\ref{cor:C} & $10$ & $8$\\
+$32<t\le64$ & $4$ & $8$ & Cor.~\ref{cor:C} & $10$ & $9$\\
+$64<t\le100$ & $4$ & $8$ & Cor.~\ref{cor:C} & $10$ & $10$\\
+\end{tabular}
+\caption{Bounds on $D(t)$, the largest dimension in $\cC(t)$. The last two columns give the bound $2\lceil\lg\lg t\rceil+4$ of Bir\'o and Wan (for $t\ge2$) and the bound $3+\lceil\lg\lceil t\rceil\rceil$ of Proposition~\ref{prop:blocks}.}\label{tab:D}
+\end{table}
+
+On $(2,3]$ the value $5$ is the bound $\lceil t\rceil+2$ announced in \cite[Section~6]{BW24}, which Remark~\ref{rem:special} proves. Compared with the bound $3+\lceil\lg\lceil t\rceil\rceil$, the upper bounds of Table~\ref{tab:D} are smaller on $(4,5]$, $(8,10]$, $(16,25]$ and $(32,100]$ and equal on $(1,4]$, $(5,8]$, $(10,16]$ and $(25,32]$.
+
+Theorem~\ref{thm:D} also bounds the dimension of orders of small height. The $(3,3)$-sequence
+\[
+\{1,2,3\},\ \{1,2\},\ \{2,3\},\ \{1,3\},\ \{3\},\ \{1,2\},\ \{1\},\ \{2\},\ \{3\},\ \emptyset
+\]
+and the $(3,5)$-sequence
+\[
+\{1,2,3\},\ \{1,2\},\ \{1,3\},\ \{1\},\ \{2,3\},\ \{2\},\ \{3\},\ \emptyset,
+\]
+of lengths $H(3,3)=10$ and $H(3,5)=8$ (Proposition~\ref{prop:g}(b)), give:
+
+\begin{corollary}\label{cor:D}
+Every interval order in $\cC(3)$ of height at most $10$, and every interval order in $\cC(5)$ of height at most $8$, has dimension at most $4$. So a $5$-dimensional order in $\cC(3)$ has height at least $11$, and one in $\cC(5)$ has height at least $9$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:D} with $m=3$ and $s=3$, using $H(3,3)=10$, and with $m=3$ and $s=5$, using $H(3,5)=8$; Lemma~\ref{lem:noplus} provides the hypothesis on $\pp{k}+\pp{1}$.
+\end{proof}
+
+\section{The computations}\label{sec:comp}
+
+\paragraph{The dimension test.} By Corollary~\ref{cor:colouring}, $\dim P\le d$ holds if and only if there is a $d$-colouring of the critical pairs with no monochromatic alternating cycle. We encode this as a propositional formula with one variable for each critical pair and colour. Each pair receives at least one colour; the first pair receives the first colour, which loses no generality because the colours can be permuted; and for each alternating cycle found so far and each colour, a clause forbids that all pairs of the cycle have that colour. Alternating cycles are added lazily. A solver proposes a colouring; in each colour class we search for an alternating cycle as a shortest directed cycle in the digraph on the pairs of the class with an arc from $(a,b)$ to $(a',b')$ when $a\le b'$; every cycle found is checked against the definition before its clauses are added. In some implementations all alternating cycles of length $2$ are added at the start. The procedure stops when the formula is unsatisfiable, or when a colouring has no monochromatic alternating cycle; in the latter case the linear extensions obtained by topologically sorting $P$ together with the reversed pairs of each class are checked to be a realizer. Every clause is satisfied by the colouring that a realizer of size $d$ induces (Corollary~\ref{cor:colouring}), so unsatisfiability proves $\dim P>d$. The procedure terminates because $P$ has finitely many alternating cycles. Whenever a program reports $\dim P\le d$, it outputs a realizer of size $d$ and checks it against the order on every incomparable pair.
+
+A second encoding is independent of the first: for each of $d$ linear orders and each pair of elements a variable states which of the two comes first; comparable pairs are fixed by $P$; both cyclic orientations of every triple are forbidden, which makes each order transitive; and every critical pair must be reversed in at least one of the orders. Every realizer of size $d$ satisfies this formula. For the $40$-element order of Remark~\ref{rem:T40} a third encoding, by integer positions with all positions distinct in each of three orders, was also infeasible. The solvers are CaDiCaL (versions 1.5.3 and 1.9.5), Glucose~4 and MiniSat~2.2, called through PySAT \cite{PySAT}; the third encoding was solved with CP-SAT of OR-Tools~9.15.
+
+\paragraph{The census.} The orders of Table~\ref{tab:census} were enumerated in two ways. The first lists all upper triangular $0$-$1$ matrices with $n$ ones and no zero row or column, each of which is the canonical form of exactly one interval order without twins; an entry $1$ in position $(i,j)$, $i\le j$, stands for an element with canonical interval $[i,j]$, and $[i,j]$ lies below $[i',j']$ when $j<i'$. The second builds all interval orders on $n$ elements, up to isomorphism, as one-point extensions of those on $n-1$ elements: deleting a maximal element of an interval order leaves an interval order, so every order arises, and duplicates are removed by a canonical form computed from the relation and checked by rebuilding the relation from it. The two enumerations agree with each other and with the OEIS counts in Table~\ref{tab:census}. In the second enumeration, for each order without twins an exact backtracking search colours the critical pairs, keeping for each colour class the transitive closure of $P$ with the reversed pairs and rejecting a colour that would create a cycle; it found a realizer of size at most $3$ for every order on at most $12$ elements and checked it. The first enumeration has its own exact test, which found no order of dimension $4$, and a separately written dimension program gives the same dimension as the backtracking search for all $1372$ orders without twins on $8$ elements.
+
+\paragraph{The sequences.} The values in Proposition~\ref{prop:g}(b) were obtained by encoding the existence of an $(m,s)$-sequence of a given length as a propositional formula, in two separately written programs, and for $m\le3$ also by depth-first search; all give the same values, and the sequences of length $H(m,s)$ were checked.
+
+\paragraph{Verification.} Each lower bound on dimension was obtained by at least two separately written implementations. For $P_{37}$, two implementations of the colouring test, one run with CaDiCaL~1.9.5 and the other with CaDiCaL~1.5.3 and Glucose~4, and an implementation of the order encoding, run with Glucose~4, report $\dim P_{37}>3$. A third implementation of the colouring test produced, for $P_{37}$, the formula consisting of the constraints from the $723$ alternating cycles of length $2$ (Section~\ref{sec:C2}); Glucose~4, MiniSat~2.2 and CaDiCaL~1.5.3 report it unsatisfiable, and the refutation found by Glucose, written as a clausal proof in the DRUP format with $5351$ added clauses, was verified by a separately written checker that confirms each added clause by reverse unit propagation and the derivation of the empty clause; the checker rejects the same proof truncated. The numbers of added clauses given here are those of the proofs produced in our run; the solver produces a different proof on another platform (see below). For the $40$-element order of Remark~\ref{rem:T40} the refutation found by Glucose, with $7189$ added clauses, was verified by the same checker with the deletion steps of the proof ignored; this keeps the check sound, since every added clause is then derived from the formula and the clauses added before it. For each of the first four grids of Theorem~\ref{thm:B}, the two implementations of the colouring test (with CaDiCaL~1.9.5 and CaDiCaL~1.5.3) report dimension larger than $3$, and for $p=8$ Glucose~4 agrees. For $G(249,\{24,26\})$ the graph of alternating cycles of length $2$ on the $21291$ critical pairs has $496638$ edges. Two separately written programs construct this graph and obtain the same vertices and edges; Glucose~4 on the formula of the first program and CaDiCaL~1.9.5 on the graph of the second report that it has no proper $3$-colouring; and the refutation found by Glucose, with $230394$ added clauses, was verified, with the deletion steps ignored, by a second proof checker. The first checker did not finish on this proof within $40$ minutes. For $G(39,\{3,5\})$ the corresponding graph has $543$ vertices and $2396$ edges, and the refutation, with $10710$ added clauses, was verified by both checkers with the deletion steps ignored; both reject this proof truncated. The proofs for $P_{37}$, for the order of Remark~\ref{rem:T40} and for $G(39,\{3,5\})$ that accompany the paper were also verified by the proof checker \texttt{drat-trim} \cite{WHH14} in its default mode, which applies the deletion steps except those of unit clauses, and it rejects the truncated proofs. In a second run of the programs, on another machine, Glucose produced different refutations, with $4804$, $7676$, $12777$ and $184159$ added clauses for $P_{37}$, the order of Remark~\ref{rem:T40}, $G(39,\{3,5\})$ and $G(249,\{24,26\})$; all four were verified by \texttt{drat-trim} and, with the deletion steps ignored, by our first checker, which took $21$ minutes on this shorter proof for $G(249,\{24,26\})$; the two proofs for the grids were also verified by the second checker. With the deletion steps applied, our first checker accepts the accompanying proof for $P_{37}$ but not the one of the second run, because it does not keep the unit clauses that a deleted clause implied; its verdicts with the deletion steps ignored are the ones we rely on. The representations with small length ratio of $G(249,\{24,26\})$, $G(39,\{3,5\})$ and $P_{37}$ (Section~\ref{sec:ratio}) were computed by a linear program in floating point, rounded to rational numbers, and then compared with the order on all ordered pairs of intervals in exact rational arithmetic, for the two grids by two separately written programs. The least windows of Proposition~\ref{prop:windows} were determined by one implementation, by search on $N$, which is valid because the dimension does not decrease with $N$; a second implementation finds dimension larger than $3$ at $N=10p+9$ and a realizer of size $3$ at $N=10p+8$ for every $p$ from $3$ to $14$, and a realizer of size $3$ of $G(80,\{2,4\})$. The dimensions of the orders $Q(W,M,J)$ reported in Section~\ref{sec:ratio} are upper bounds, certified by the realizers. As controls, the programs return dimension $3$, $4$ and $5$ for the standard examples $E_3$, $E_4$ and $E_5$, at most $3$ for unit interval orders and random semiorders, and $4$ for K\'ezdy's order of the $51$ intervals of lengths $1$ and $8$ with integer endpoints in $[1,30]$ and for its $45$-element subposet, in agreement with \cite[Section~5]{BW24}. A further implementation gives dimension $3$ for $\mathcal{I}(0,10)$ and dimension $4$ for $\mathcal{I}(0,11)$, the values of \cite{BRT76}.
+
+\paragraph{Formalization.} Parts of the paper are formalized in Lean~4 \cite{Lean} with Mathlib \cite{Mathlib}: that $P_{37}$ lies in $\cC(2)$ and that the four linear orders of Table~\ref{tab:realizer} form a realizer of it; that $P_{37}$ has $201$ critical pairs, with $723$ alternating cycles of length $2$ among them; that every one-point deletion of $P_{37}$ has dimension exactly $3$; Theorem~\ref{thm:D} for all finite interval orders, with Lemmas~\ref{lem:critical}, \ref{lem:noplus}, \ref{lem:ranks} and~\ref{lem:critrank}, Proposition~\ref{prop:g}(a) and Corollaries~\ref{cor:B} and~\ref{cor:D}; the sizes and length ratios of the grids of Theorem~\ref{thm:B}; the representation of $G(249,\{24,26\})$ with lengths in $[1,\tzero]$, checked against the order of the grid on all ordered pairs of its $450$ intervals, so that $G(249,\{24,26\})\in\cC(\tzero)$; Lemma~\ref{lem:slot}; Lemma~\ref{lem:coarse} (the absence of an induced $\pp{3}+\pp{1}$ and, separately, the bound $\dim P\le3$ for such orders from Theorem~\ref{thm:D}); and Proposition~\ref{prop:Q}: that $Q(W,M,J)$ is an interval order in $\cC(t)$ for every $t>1$, and that every order on a finite set that lies in $\cC(t)$ for every $t>1$ is isomorphic to an induced subposet of some $Q(W,1,J)$. The lower bound $\dim P_{37}\ge4$ is formalized without hypothesis. The formula that states that the graph of alternating cycles of length $2$ on the critical pairs has a proper $3$-colouring is built in Lean from the definition of the graph, and the refutation that accompanies the paper, together with the propagation hints that \texttt{drat-trim} computes for it, is checked in the Lean kernel by a checker whose soundness is proved in Lean; so $\dim P_{37}=4$ is a theorem of Lean. The dimensions of the grids in Theorem~\ref{thm:B} and Proposition~\ref{prop:windows} and of the orders $Q(W,M,J)$, Proposition~\ref{prop:universal}, Theorem~\ref{thm:C} and Proposition~\ref{prop:g}(b) are not formalized.
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}
+Is $t^*=1$, that is, does $\cC(t)$ contain a $4$-dimensional order for every $t>1$? Is $\dim G(10p+9,\{p,p+2\})=4$ for every $p\ge3$? If $t^*=1$, does some fixed $4$-dimensional order lie in every $\cC(t)$ with $t>1$, that is, does some $Q(W,M,J)$ have dimension $4$?
+\end{question}
+
+By Lemma~\ref{lem:slot}, $t^*=1$ follows if $G(N,\{p,p+2\})$ has dimension $4$ for infinitely many $p$ and suitable $N$. The grid $G(10p+9,\{p,p+2\})$ has dimension $4$ for $3\le p\le14$ (Proposition~\ref{prop:windows}), for $p=24$ (Theorem~\ref{thm:B}), and also for $p=16$ and $p=20$, where two implementations of the colouring test report dimension larger than $3$, while grids whose two lengths differ by $1$ never have dimension $4$ (Lemma~\ref{lem:coarse}). We have no argument that covers all $p$: the unsatisfiability proofs grow with $p$, and we found no pattern in them. The two formulations of the last part of the question are equivalent by Proposition~\ref{prop:Q}, and it suffices to consider $M=1$; every $Q(W,M,J)$ that we tested has dimension at most $3$ (Section~\ref{sec:ratio}).
+
+\begin{question}[{\cite[Section~3]{KTY22}}]
+What is the least number of elements of a $4$-dimensional interval order? By Theorem~\ref{thm:C} it lies between $13$ and $\nzero$. What is the least number of elements of a $4$-dimensional order in $\cC(2)$?
+\end{question}
+
+\begin{question}
+What is $\inf\{t\ge1:D(t)\ge5\}$, the infimum of the $t$ for which $\cC(t)$ contains a $5$-dimensional order? By \cite[Theorem~6.1]{BW24} it is at least $2$, and by Corollary~\ref{cor:D} a $5$-dimensional order in $\cC(3)$ has height at least $11$.
+\end{question}
+
+\begin{question}
+What are $g(5)$ and $g(6)$, and how does $g(m)$ grow? By Proposition~\ref{prop:g}, $g(5)\ge10$ and $g(m)\ge\binom{m}{\lfloor m/2\rfloor}-1$. Is Theorem~\ref{thm:D} sharp in the sense that for every $s$ and $m$ with no infinite $(m,s)$-sequence there are interval orders with no induced $(\pp{s}+\pp{2})+\pp{1}$ of dimension larger than $m+1$?
+\end{question}
+
+\section*{Acknowledgements}
+Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences (BO/00148/26).
+
+\section*{Declaration of generative AI use}
+Bal\'azs Pej\'o, working with Claude Opus, found the results of this paper. Claude Opus wrote the arguments, the programs and the text, and Claude Fable and Claude Mythos checked them. The author takes full responsibility for the content of the published article.
+
+\section*{Data availability statement}
+The supplementary material contains the intervals of $P_{37}$ and of the order of Remark~\ref{rem:T40}, the realizer of $P_{37}$, the programs for the dimension tests in both encodings, the formula, the clausal proof and the proof checker for the lower bound on $\dim P_{37}$ and the clausal proof for the order of Remark~\ref{rem:T40}, the census programs with their counts, the programs for the grids, the formula and the clausal proof for $G(39,\{3,5\})$, the program that writes those for $G(249,\{24,26\})$, the second proof checker, the representations with small length ratio of these two grids and of $P_{37}$ with the program that checks them exactly, the programs for the orders $Q(W,M,J)$ and for the sequences of Proposition~\ref{prop:g}, and the Lean~4 formalization described in Section~\ref{sec:comp}, which contains the refutation for $P_{37}$ in the form checked by Lean. Whenever the programs for the dimension tests report that a dimension is at most $d$, they construct a realizer of size $d$ and check it; the census by matrices decides dimension at most $3$ by exhaustive search, without a realizer.
+
+{\small\begin{thebibliography}{99}
+\bibitem{BPSTT19} F. Barrera-Cruz, T. Prag, H.~C. Smith, L. Taylor and W.~T. Trotter, Comparing Dushnik-Miller dimension, Boolean dimension and local dimension, \emph{Order} \textbf{37}(2) (2020), 243--269. doi:10.1007/s11083-019-09502-6. arXiv:1710.09467.
+\bibitem{BKL24} C. Bir\'o, A.~E. K\'ezdy and J. Lehel, The length polyhedron of an interval order, preprint, arXiv:2410.21468 (2024).
+\bibitem{BW24} C. Bir\'o and S. Wan, Dimension bounds on classes of interval orders with restricted representation, \emph{Graphs Combin.} \textbf{40}(6) (2024), Article 132. doi:10.1007/s00373-024-02863-9. arXiv:2111.00089.
+\bibitem{BRT76} K.~P. Bogart, I. Rabinovitch and W.~T. Trotter, A bound on the dimension of interval orders, \emph{J. Combin. Theory Ser. A} \textbf{21}(3) (1976), 319--328. doi:10.1016/0097-3165(76)90004-2.
+\bibitem{BIT18} S. Boyadzhiyska, G. Isaak and A.~N. Trenk, A simple proof characterizing interval orders with interval lengths between 1 and $k$, \emph{Involve} \textbf{11}(5) (2018), 893--900. doi:10.2140/involve.2018.11.893. arXiv:1709.00313.
+\bibitem{Fis83} P.~C. Fishburn, Threshold-bounded interval orders and a theory of picycles, \emph{SIAM J. Algebraic Discrete Methods} \textbf{4}(3) (1983), 290--305.
+\bibitem{Fis85} P.~C. Fishburn, Interval graphs and interval orders, \emph{Discrete Math.} \textbf{55} (1985), 135--149. doi:10.1016/0012-365X(85)90042-1.
+\bibitem{FG85} P.~C. Fishburn and R.~L. Graham, Classes of interval graphs under expanding length restrictions, \emph{J. Graph Theory} \textbf{9}(4) (1985), 459--472. doi:10.1002/jgt.3190090405.
+\bibitem{FHRT91} Z. F\"uredi, P. Hajnal, V. R\"odl and W.~T. Trotter, Interval orders and shift graphs, in: A. Hajnal and V.~T. S\'os (eds.), \emph{Sets, Graphs and Numbers}, Colloq. Math. Soc. J\'anos Bolyai \textbf{60} (1991), 297--313.
+\bibitem{HE72} C.~C. Harner and R.~C. Entringer, Arc colorings of digraphs, \emph{J. Combin. Theory Ser. B} \textbf{13}(3) (1972), 219--225. doi:10.1016/0095-8956(72)90057-3.
+\bibitem{Hir55} T. Hiraguchi, On the dimension of orders, \emph{Sci. Rep. Kanazawa Univ.} \textbf{4} (1955), 1--20.
+\bibitem{PySAT} A. Ignatiev, A. Morgado and J. Marques-Silva, PySAT: a Python toolkit for prototyping with SAT oracles, in: \emph{Theory and Applications of Satisfiability Testing -- SAT 2018}, Lecture Notes in Computer Science, Springer, 2018, 428--437. doi:10.1007/978-3-319-94144-8\_26.
+\bibitem{Isa93} G. Isaak, Bounded discrete representations of interval orders, \emph{Discrete Appl. Math.} \textbf{44}(1--3) (1993), 157--183. doi:10.1016/0166-218X(93)90229-H.
+\bibitem{KTY22} M.~T. Keller, A.~N. Trenk and S.~J. Young, Dimension of restricted classes of interval orders, \emph{Graphs Combin.} \textbf{38}(5) (2022), Article 137. doi:10.1007/s00373-022-02543-6. arXiv:2004.08294.
+\bibitem{KT00} H.~A. Kierstead and W.~T. Trotter, Interval orders and dimension, \emph{Discrete Math.} \textbf{213}(1--3) (2000), 179--188. doi:10.1016/S0012-365X(99)00178-8.
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in: \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science (LNAI) 12699, Springer, 2021, 625--635. doi:10.1007/978-3-030-79876-5\_37.
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in: \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381. doi:10.1145/3372885.3373824.
+\bibitem{OEIS22493} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, sequence A022493, \url{https://oeis.org/A022493}.
+\bibitem{OEIS138265} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, sequence A138265, \url{https://oeis.org/A138265}.
+\bibitem{Ok26} E.~A. Ok, Finite-dimensional posets, preprint, arXiv:2612.07407 (2026).
+\bibitem{PR81} S. Poljak and V. R\"odl, On the arc-chromatic number of a digraph, \emph{J. Combin. Theory Ser. B} \textbf{31}(2) (1981), 190--198. doi:10.1016/S0095-8956(81)80024-X.
+\bibitem{Rab78a} I. Rabinovitch, The dimension of semiorders, \emph{J. Combin. Theory Ser. A} \textbf{25}(1) (1978), 50--61. doi:10.1016/0097-3165(78)90030-4.
+\bibitem{Rab78b} I. Rabinovitch, An upper bound on the dimension of interval orders, \emph{J. Combin. Theory Ser. A} \textbf{25}(1) (1978), 68--71. doi:10.1016/0097-3165(78)90032-8.
+\bibitem{RTWZ18} D. Rorabaugh, C. Tardif, D. Wehlau and I. Zaguia, Iterated arc graphs, \emph{Comment. Math. Univ. Carolin.} \textbf{59}(3) (2018), 277--283. doi:10.14712/1213-7243.2015.260. arXiv:1610.01259.
+\bibitem{Tro97} W.~T. Trotter, New perspectives on interval orders and interval graphs, in: R.~A. Bailey (ed.), \emph{Surveys in Combinatorics, 1997}, London Math. Soc. Lecture Note Ser. \textbf{241}, Cambridge University Press, 1997, 237--286.
+\bibitem{TM77} W.~T. Trotter and J.~I. Moore, The dimension of planar posets, \emph{J. Combin. Theory Ser. B} \textbf{22}(1) (1977), 54--67. doi:10.1016/0095-8956(77)90048-X.
+\bibitem{WHH14} N. Wetzler, M.~J.~H. Heule and W.~A. Hunt, DRAT-trim: efficient checking and trimming using expressive clausal proofs, in: \emph{Theory and Applications of Satisfiability Testing -- SAT 2014}, Lecture Notes in Computer Science 8561, Springer, 2014, 422--429. doi:10.1007/978-3-319-09284-3\_31.
+\end{thebibliography}}
+
+\end{document}

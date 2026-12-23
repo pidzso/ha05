@@ -1,0 +1,40 @@
+# P37 (Table 1 of the paper): 37 closed intervals [alpha_i, beta_i], one per line as "alpha beta".
+# Line k (not counting these comment lines) is element k of Table 1. Element i lies below element j iff beta_i < alpha_j.
+# Dividing all endpoints by 3 gives lengths 1 and 2.
+0 3
+0 6
+1 4
+4 7
+5 11
+6 9
+6 12
+7 10
+7 13
+8 11
+8 14
+9 12
+10 13
+11 14
+11 17
+12 15
+12 18
+13 16
+13 19
+14 17
+14 20
+15 18
+16 19
+16 22
+17 20
+17 23
+18 21
+18 24
+19 22
+19 25
+20 23
+20 26
+21 24
+23 26
+24 27
+26 29
+27 30
